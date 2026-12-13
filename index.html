@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🦾 義肢装具・切断マスター（過去問90問・画像差し込み対応）</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-sub: #334155;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+
+      /* デフォルト（切断・義肢テーマ：ティール〜オーシャンブルー） */
+      --accent: #0f766e;
+      --accent-2: #0284c7;
+      --accent-dark: #115e59;
+      --accent-light: #f0fdfa;
+      --accent-border: #99f6e4;
+
+      /* 装具テーマ固定色（ポータルカード用） */
+      --orth: #4f46e5;
+      --orth-2: #7c3aed;
+      --orth-light: #eef2ff;
+      --orth-border: #c7d2fe;
+
+      /* 国試ゴールド */
+      --gold: #d97706;
+      --gold-dark: #92400e;
+      --gold-bg: #fef3c7;
+      --gold-border: #f59e0b;
+
+      /* ステータス */
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #ea580c;
+      --warning-light: #fff7ed;
+    }
+
+    body.theme-orth {
+      --accent: #4f46e5;
+      --accent-2: #7c3aed;
+      --accent-dark: #3730a3;
+      --accent-light: #eef2ff;
+      --accent-border: #c7d2fe;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 12px 12px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================
+       共通ヘッダー
+       ========================================== */
+    .hero-header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 52%, #4f46e5 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.24);
+    }
+
+    body.in-module .hero-header {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+    }
+
+    h1 { font-size: 1.16rem; font-weight: 900; margin: 0; letter-spacing: -0.02em; }
+    .header-sub { font-size: 0.7rem; opacity: 0.94; font-weight: 700; display: block; margin-top: 2px; }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 20px;
+      padding: 6px 11px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================
+       画面切替・共通UI
+       ========================================== */
+    .screen { display: none; flex-direction: column; gap: 11px; flex: 1; }
+    .screen.active { display: flex; }
+
+    .section-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 13px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border-light);
+    }
+
+    .section-title {
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 0 0 9px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 0.93rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    }
+    .primary-btn:active:not(:disabled) { transform: scale(0.98); }
+    .primary-btn:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; opacity: 0.7; }
+
+    .weak-btn {
+      background: var(--warning-light);
+      color: var(--warning);
+      border: 2px solid var(--warning);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.87rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .secondary-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* ==========================================
+       1. 統合ポータル画面
+       ========================================== */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 11px 8px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 2px;
+      padding: 0 4px;
+    }
+    .stat-item:not(:last-child) { border-right: 1px solid var(--border-light); }
+    .stat-label { font-size: 0.68rem; font-weight: 800; color: var(--muted); }
+    .stat-val { font-size: 1rem; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
+    .stat-val.gold { color: var(--gold); }
+    .stat-mini-track { width: 88%; height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 2px; }
+    .stat-mini-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #d97706); border-radius: 999px; transition: width 0.3s ease; }
+
+    .portal-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .portal-cards { grid-template-columns: 1fr 1fr; }
+    }
+
+    .portal-card {
+      background: var(--card);
+      border-radius: 16px;
+      border: 2px solid var(--border-light);
+      border-top: 6px solid #0f766e;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .portal-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1); }
+    .portal-card:active { transform: scale(0.985); }
+    .portal-card.orth-card { border-top-color: #4f46e5; }
+
+    .portal-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .portal-card-title { font-size: 1.08rem; font-weight: 900; color: var(--text); margin: 0; }
+    .portal-badge {
+      font-size: 0.69rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: var(--gold-bg);
+      color: var(--gold-dark);
+      border: 1px solid var(--gold-border);
+      font-variant-numeric: tabular-nums;
+    }
+    .portal-card-desc { font-size: 0.78rem; color: var(--text-sub); margin: 0; line-height: 1.55; }
+    .portal-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .portal-chip {
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: #f1f5f9;
+      color: var(--text-sub);
+    }
+    .portal-launch {
+      margin-top: auto;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+    }
+    .portal-card.orth-card .portal-launch {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    }
+
+    .guide-entry-btn {
+      width: 100%;
+      background: var(--card);
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.83rem;
+      font-weight: 800;
+      text-align: left;
+    }
+    .guide-entry-btn:hover { background: #f8fafc; border-color: var(--accent); }
+
+    /* ==========================================
+       2. モジュール画面共通（バナー・3等分タブ）
+       ========================================== */
+    .back-portal-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+    }
+
+    .kokushi-banner-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      border: none;
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+      text-align: left;
+    }
+    .kokushi-banner-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
+    .kokushi-banner-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .kokushi-banner-sub { font-size: 0.69rem; font-weight: 800; background: rgba(255,255,255,0.24); padding: 2px 8px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.45); }
+    .kokushi-mini-track { width: 100%; height: 6px; background: rgba(255,255,255,0.3); border-radius: 999px; overflow: hidden; }
+    .kokushi-mini-fill { height: 100%; background: #ffffff; border-radius: 999px; transition: width 0.3s ease; }
+
+    .game-tabs {
+      position: sticky;
+      top: 6px;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: rgba(226, 232, 240, 0.94);
+      backdrop-filter: blur(6px);
+      padding: 4px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .game-tab-btn {
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 2px;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .game-tab-btn.active { background: var(--card); color: var(--accent); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+    .tab-icon { font-size: 1rem; line-height: 1.1; }
+    .tab-label { font-size: 0.66rem; font-weight: 800; white-space: nowrap; }
+
+    .tab-panel { display: none; flex-direction: column; gap: 11px; }
+    .tab-panel.active { display: flex; }
+
+    /* コース選択・記録ピル */
+    .mode-list { display: flex; flex-direction: column; gap: 8px; }
+    .select-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .select-btn.selected { background: var(--accent-light); border-color: var(--accent); color: var(--accent-dark); }
+    .select-btn-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .select-btn .sub { font-size: 0.69rem; font-weight: 600; color: var(--muted); }
+    .record-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 9px;
+      background: #e2e8f0;
+      color: var(--muted);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .record-pill.has-record { background: #ffffff; border: 1px solid var(--accent-border); color: var(--text); }
+    .mini-rank { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 5px; font-size: 0.7rem; font-weight: 900; }
+    .rank-S { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .rank-A { background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent-border); }
+    .rank-B { background: var(--success-light); color: var(--success); border: 1px solid var(--success-border); }
+
+    .best-record { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-align: center; }
+
+    /* ==========================================
+       3. プレイ画面（マッチング・高速仕分け）
+       ========================================== */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      border: 1px solid var(--border-light);
+      font-variant-numeric: tabular-nums;
+    }
+    .combo-badge { color: var(--gold); }
+    .miss-badge { color: var(--danger); }
+
+    .progress-track { width: 100%; height: 8px; background: #cbd5e1; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; transition: width 0.25s ease; }
+
+    .hint-toast {
+      min-height: 54px;
+      background: var(--danger-light);
+      border: 1px solid var(--danger-border);
+      color: #991b1b;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      line-height: 1.45;
+    }
+    .hint-toast.show { opacity: 1; }
+    .hint-toast.ok-toast { background: var(--success-light); border-color: var(--success-border); color: #166534; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .board { display: grid; grid-template-columns: 0.92fr 1.33fr; gap: 9px; flex: 1; align-content: start; }
+    .column { display: flex; flex-direction: column; gap: 9px; }
+    .col-header { font-size: 0.72rem; text-align: center; color: var(--muted); font-weight: 800; }
+    .match-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.25s;
+      user-select: none;
+      line-height: 1.32;
+    }
+    .match-card.answer-card { font-size: 0.73rem; font-weight: 700; }
+    .match-card.selected { border-color: var(--accent); background: var(--accent-light); color: var(--accent-dark); transform: scale(1.02); }
+    .match-card.correct { border-color: var(--success); background: var(--success-light); color: var(--success); opacity: 0; pointer-events: none; }
+    .match-card.wrong { border-color: var(--danger); background: var(--danger-light); color: var(--danger); animation: shake 0.35s; }
+
+    .question-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 13px; }
+    .prompt-card {
+      background: var(--card);
+      border: 2px solid var(--border-light);
+      border-radius: 18px;
+      padding: 24px 16px 26px;
+      min-height: 175px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 5px 14px rgba(15,23,42,0.06);
+    }
+    .prompt-card.flash-ok { background: var(--success-light); border-color: var(--success); }
+    .prompt-card.flash-ng { background: var(--danger-light); border-color: var(--danger); animation: shake 0.36s; }
+    .category-pill { background: #f1f5f9; color: var(--muted); font-size: 0.72rem; font-weight: 800; padding: 3px 11px; border-radius: 20px; margin-bottom: 10px; border: 1px solid var(--border-light); }
+    .prompt-text { font-size: 1.03rem; font-weight: 900; color: var(--text); line-height: 1.5; }
+
+    .choice-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .choice-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .choice-btn {
+      border-radius: 14px;
+      padding: 15px 6px;
+      min-height: 86px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-weight: 900;
+      text-align: center;
+    }
+    .choice-btn.btn-left  { background: var(--success-light); border: 2.5px solid var(--success); color: #15803d; }
+    .choice-btn.btn-right { background: var(--danger-light); border: 2.5px solid var(--danger); color: #b91c1c; }
+    .choice-btn.btn-c1 { background: #e0f2fe; border: 2px solid #0284c7; color: #0369a1; }
+    .choice-btn.btn-c2 { background: #f0fdfa; border: 2px solid #0f766e; color: #0f766e; }
+    .choice-btn.btn-c3 { background: #fef3c7; border: 2px solid #d97706; color: #92400e; }
+    .choice-main { font-size: 0.92rem; }
+    .choice-sub { font-size: 0.66rem; font-weight: 700; opacity: 0.85; }
+    .key-guide { text-align: center; font-size: 0.69rem; color: var(--muted); font-weight: 600; }
+
+    /* ==========================================
+       4. まとめ図鑑（横書き崩れ完全防止）
+       ========================================== */
+    .rules-stack { display: flex; flex-direction: column; gap: 8px; }
+    .rule-card {
+      display: block;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      line-height: 1.65;
+    }
+    .rule-title { display: block; color: var(--accent-dark); font-size: 0.82rem; font-weight: 900; margin-bottom: 4px; }
+    .rule-body { display: block; line-height: 1.72; color: var(--text-sub); }
+    .rule-body strong { display: inline; color: var(--accent-dark); font-weight: 900; }
+
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid var(--border-light); }
+    .cheat-table { width: 100%; min-width: 470px; border-collapse: collapse; font-size: 0.72rem; line-height: 1.44; background: var(--card); }
+    .cheat-table th, .cheat-table td { padding: 7px 7px; border-bottom: 1px solid var(--border-light); text-align: left; vertical-align: top; }
+    .cheat-table thead th { background: #f1f5f9; font-weight: 900; }
+    .cheat-table td.cell-head { font-weight: 900; background: #f8fafc; white-space: nowrap; }
+    .cheat-table tr:last-child td { border-bottom: none; }
+
+    .search-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.84rem; background: #f8fafc; margin-bottom: 8px; outline: none; }
+    .filter-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 9px; }
+    .filter-chip { background: #f8fafc; border: 1px solid var(--border); color: var(--muted); border-radius: 20px; padding: 5px 10px; font-size: 0.7rem; font-weight: 800; cursor: pointer; }
+    .filter-chip.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .cheat-list { display: flex; flex-direction: column; gap: 7px; }
+    .cheat-item { background: var(--card); border: 1px solid var(--border-light); border-radius: 10px; padding: 9px 11px; font-size: 0.77rem; display: flex; flex-direction: column; gap: 3px; }
+    .cheat-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .cheat-name { font-size: 0.87rem; font-weight: 900; }
+    .cat-tag { font-size: 0.64rem; font-weight: 800; padding: 2px 7px; border-radius: 20px; background: var(--accent-light); color: var(--accent-dark); }
+
+    .group-card { background: var(--accent-light); border: 1.5px dashed var(--accent); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.79rem; }
+    .group-card:last-child { margin-bottom: 0; }
+    .group-q { font-weight: 800; margin-bottom: 6px; }
+    .toggle-answer-btn { background: #ffffff; border: 1px solid var(--accent); color: var(--accent-dark); border-radius: 8px; padding: 5px 11px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+    .group-ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--accent-border); color: var(--text); line-height: 1.52; }
+    .group-ans.open { display: block; }
+
+    /* リザルト */
+    .result-hero { text-align: center; padding: 15px; background: var(--card); border-radius: 14px; border: 1px solid var(--border-light); }
+    .new-record-badge { display: inline-block; background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 20px; margin-bottom: 5px; }
+    .rank-badge { display: inline-block; font-size: 2.8rem; font-weight: 900; line-height: 1.05; margin: 4px 0; }
+    .rank-badge.S { color: #d97706; }
+    .rank-badge.A { color: var(--accent); }
+    .rank-badge.B { color: #16a34a; }
+    .stats-row { display: flex; justify-content: space-around; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; font-size: 0.78rem; color: var(--muted); }
+    .stats-row strong { display: block; font-size: 0.98rem; color: var(--text); margin-top: 2px; }
+    .review-item { border-bottom: 1px solid var(--border-light); padding: 8px 0; font-size: 0.78rem; line-height: 1.5; }
+    .review-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .review-name { font-weight: 900; font-size: 0.85rem; color: var(--danger); margin-bottom: 2px; }
+    .perfect-box { background: var(--success-light); border: 1px solid var(--success-border); color: #166534; border-radius: 12px; padding: 12px; text-align: center; font-size: 0.84rem; font-weight: 800; }
+
+    /* ==========================================
+       5. 国家試験 過去問オーバーレイ＆画像スロット
+       ========================================== */
+    .kokushi-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 1000; display: none; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .kokushi-overlay.open { display: block; }
+    .kokushi-inner { max-width: 680px; margin: 0 auto; min-height: 100vh; padding: 14px 12px 28px; display: flex; flex-direction: column; gap: 12px; }
+    .kokushi-view { display: none; flex-direction: column; gap: 12px; flex: 1; }
+    .kokushi-view.active { display: flex; }
+
+    .kokushi-hero-card { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 2px solid #f59e0b; border-radius: 16px; padding: 15px; display: flex; flex-direction: column; gap: 9px; }
+    .kokushi-hero-title { font-size: 1rem; font-weight: 900; color: #92400e; margin: 0; }
+    .kokushi-progress-row { display: flex; justify-content: space-between; font-size: 0.79rem; font-weight: 800; color: #92400e; }
+    .kokushi-progress-track { width: 100%; height: 10px; background: rgba(255,255,255,0.85); border-radius: 999px; overflow: hidden; border: 1px solid #fcd34d; }
+    .kokushi-progress-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #d97706); border-radius: 999px; transition: width 0.3s ease; }
+
+    .kokushi-course-btn {
+      width: 100%;
+      background: var(--card);
+      border: 2px solid var(--border-light);
+      border-radius: 13px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .kokushi-course-btn:disabled { opacity: 0.45; cursor: not-allowed; background: #f1f5f9; }
+    .kokushi-course-btn.primary-course { border-color: #f59e0b; background: #fffbeb; }
+    .kokushi-course-btn.weak-course { border-color: #ea580c; background: #fff7ed; }
+    .kokushi-course-main { font-size: 0.89rem; font-weight: 900; color: var(--text); display: block; }
+    .kokushi-course-sub { font-size: 0.7rem; font-weight: 700; color: var(--muted); display: block; margin-top: 2px; }
+
+    .kokushi-play-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border-light); border-radius: 12px; padding: 9px 12px; font-size: 0.8rem; font-weight: 800; }
+    .kokushi-meta-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .kokushi-meta-badge { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 2px 8px; border-radius: 8px; font-size: 0.72rem; font-weight: 900; }
+    .kokushi-type-badge { padding: 2px 8px; border-radius: 8px; font-size: 0.7rem; font-weight: 900; }
+    .kokushi-type-badge.single { background: var(--accent-light); color: var(--accent-dark); border: 1px solid var(--accent-border); }
+    .kokushi-type-badge.multi { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
+    .kokushi-img-badge { padding: 2px 7px; border-radius: 8px; font-size: 0.68rem; font-weight: 900; background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+
+    .kokushi-question-card { background: var(--card); border: 1px solid var(--border-light); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .kokushi-question-text { font-size: 0.95rem; font-weight: 800; line-height: 1.58; margin: 0; }
+
+    /* あとから差し込み画像スロット */
+    .img-slot-wrap { display: flex; flex-direction: column; gap: 6px; }
+    .img-slot-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      cursor: zoom-in;
+      display: none;
+    }
+    .img-zoom-hint { font-size: 0.7rem; color: var(--muted); text-align: center; font-weight: 700; display: none; }
+    .img-placeholder {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 16px 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.77rem;
+      line-height: 1.55;
+      font-weight: 700;
+    }
+    .img-placeholder code {
+      background: #e2e8f0;
+      color: var(--text);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 900;
+    }
+
+    .kokushi-choices-list { display: flex; flex-direction: column; gap: 8px; }
+    .kokushi-choice-btn {
+      width: 100%;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .kokushi-choice-btn:disabled { cursor: default; }
+    .kokushi-choice-num { width: 26px; height: 26px; border-radius: 50%; background: #f1f5f9; color: var(--muted); font-size: 0.78rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid var(--border); }
+    .kokushi-choice-btn.selected { border-color: var(--accent); background: var(--accent-light); color: var(--accent-dark); }
+    .kokushi-choice-btn.selected .kokushi-choice-num { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .kokushi-choice-btn.is-correct { border-color: var(--success); background: var(--success-light); color: #166534; }
+    .kokushi-choice-btn.is-correct .kokushi-choice-num { background: var(--success); color: #ffffff; border-color: var(--success); }
+    .kokushi-choice-btn.is-wrong { border-color: var(--danger); background: var(--danger-light); color: #991b1b; }
+    .kokushi-choice-btn.is-wrong .kokushi-choice-num { background: var(--danger); color: #ffffff; border-color: var(--danger); }
+
+    .kokushi-explain-card { background: var(--card); border-radius: 14px; padding: 14px; border: 2px solid var(--border-light); display: none; flex-direction: column; gap: 10px; }
+    .kokushi-explain-card.open { display: flex; }
+    .kokushi-explain-card.ok { border-color: var(--success-border); background: #f0fdf4; }
+    .kokushi-explain-card.ng { border-color: var(--danger-border); background: #fef2f2; }
+    .kokushi-judge-title { font-size: 1.02rem; font-weight: 900; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .kokushi-judge-title.ok { color: #15803d; }
+    .kokushi-judge-title.ng { color: #b91c1c; }
+    .kokushi-point-box { background: #ffffff; border-radius: 10px; padding: 10px 11px; border: 1px solid var(--border-light); font-size: 0.81rem; line-height: 1.54; }
+    .kokushi-next-btn { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; border: none; border-radius: 12px; padding: 13px; font-size: 0.94rem; font-weight: 900; cursor: pointer; width: 100%; }
+
+    /* ==========================================
+       6. モーダル（画像配置ガイド＆全画面ライトボックス）
+       ========================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 2000;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--card);
+      border-radius: 16px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.35);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .modal-title { margin: 0; font-size: 1rem; font-weight: 900; }
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .lightbox-img {
+      max-width: 96vw;
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    footer { text-align: center; padding: 20px 10px 8px; color: #64748b; font-size: 12px; margin-top: auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 共通ヘッダー -->
+    <header class="hero-header">
+      <div>
+        <h1 id="headerTitle">🦾 義肢装具・切断マスター</h1>
+        <span id="headerSub" class="header-sub">OT 補装具療法・義肢学・装具学・切断｜過去問全90問</span>
+      </div>
+      <button id="soundToggle" class="sound-btn" type="button">🔊 音 ON</button>
+    </header>
+
+    <!-- ==========================================
+         1. 統合ポータル画面（初期表示）
+         ========================================== -->
+    <section id="portalScreen" class="screen active">
+      <!-- 3列ミニ統計バー -->
+      <div class="stats-bar" aria-label="総合学習統計">
+        <div class="stat-item">
+          <span class="stat-label">収録過去問</span>
+          <span class="stat-val">全90問</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">過去問クリア済</span>
+          <span id="pStatCleared" class="stat-val gold">0 / 90問</span>
+          <div class="stat-mini-track"><div id="pStatClearedBar" class="stat-mini-fill" style="width:0%;"></div></div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">累計学習回数</span>
+          <span id="pStatSessions" class="stat-val">0回</span>
+        </div>
+      </div>
+
+      <!-- 2つの大型選択カード -->
+      <div class="portal-cards">
+        <!-- 切断・義肢マスター -->
+        <button id="enterProsBtn" class="portal-card" type="button">
+          <div class="portal-card-top">
+            <h2 class="portal-card-title">🦾 切断・義肢マスター</h2>
+            <span id="pProsBadge" class="portal-badge">過去問 0 / 57問</span>
+          </div>
+          <p class="portal-card-desc">
+            義手パーツ名称・切断レベル別肘継手・上腕義手の適合検査数値・断端管理・幻肢・拘縮・筋電義手を徹底攻略。
+          </p>
+          <div class="portal-chips">
+            <span class="portal-chip">⚡ マッチング32ペア</span>
+            <span class="portal-chip">🎯 仕分け44問</span>
+            <span class="portal-chip">🎓 過去問57問</span>
+          </div>
+          <div class="portal-launch">切断・義肢を学習する ▶</div>
+        </button>
+
+        <!-- 装具・スプリントマスター -->
+        <button id="enterOrthBtn" class="portal-card orth-card" type="button">
+          <div class="portal-card-top">
+            <h2 class="portal-card-title">🧤 装具・スプリントマスター</h2>
+            <span id="pOrthBadge" class="portal-badge">過去問 0 / 33問</span>
+          </div>
+          <p class="portal-card-desc">
+            3大末梢神経麻痺・頸髄損傷C4〜C8・装具部品・静的/動的分類・熱傷安全肢位・型紙トレースを完全網羅。
+          </p>
+          <div class="portal-chips">
+            <span class="portal-chip">⚡ マッチング28ペア</span>
+            <span class="portal-chip">🎯 仕分け41問</span>
+            <span class="portal-chip">🎓 過去問33問</span>
+          </div>
+          <div class="portal-launch">装具・スプリントを学習する ▶</div>
+        </button>
+      </div>
+
+      <!-- 過去問画像の配置ガイドボタン -->
+      <button id="openImgGuideBtn" class="guide-entry-btn" type="button">
+        <span>🖼️ 過去問画像の配置ガイド（全33問のファイル名一覧を見る）</span>
+        <span>▶</span>
+      </button>
+    </section>
+
+    <!-- ==========================================
+         2. 個別モジュール画面（切断・義肢 / 装具・スプリント共通）
+         ========================================== -->
+    <section id="moduleScreen" class="screen">
+      <button id="backToPortalBtn" class="back-portal-btn" type="button">← ポータルに戻る</button>
+
+      <!-- 国試過去問ゴールドバナー -->
+      <button id="kokushiEntryBtn" class="kokushi-banner-btn" type="button">
+        <div class="kokushi-banner-top">
+          <span class="kokushi-banner-left">
+            <span id="kokushiEntryTitle">🎓 国家試験 過去問モードに挑戦</span>
+            <span id="kokushiEntryBadge" class="kokushi-banner-sub">クリア済 0 / 57問</span>
+          </span>
+          <span>▶</span>
+        </div>
+        <div class="kokushi-mini-track">
+          <div id="kokushiEntryMiniBar" class="kokushi-mini-fill" style="width: 0%;"></div>
+        </div>
+      </button>
+
+      <!-- 3等分タブ -->
+      <nav class="game-tabs" aria-label="学習モード切替">
+        <button id="tabMatchBtn" class="game-tab-btn active" type="button"><span class="tab-icon">⚡</span><span class="tab-label">マッチング</span></button>
+        <button id="tabSortBtn" class="game-tab-btn" type="button"><span class="tab-icon">🎯</span><span class="tab-label">高速仕分け</span></button>
+        <button id="tabSummaryBtn" class="game-tab-btn" type="button"><span class="tab-icon">📖</span><span class="tab-label">まとめ図鑑</span></button>
+      </nav>
+
+      <!-- タブ①：⚡ マッチング -->
+      <div id="panelMatch" class="tab-panel active">
+        <div class="section-card">
+          <p id="matchCourseTitle" class="section-title">コースを選ぶ</p>
+          <div id="matchCourseList" class="mode-list"></div>
+        </div>
+        <button id="startMatchBtn" class="primary-btn" type="button">マッチングをスタート！</button>
+        <button id="weakMatchBtn" class="weak-btn" type="button" style="display:none;">
+          🔥 弱点だけ復習（<span id="weakMatchCount">0</span>ペア）
+        </button>
+        <div id="matchBestText" class="best-record"></div>
+      </div>
+
+      <!-- タブ②：🎯 高速仕分け -->
+      <div id="panelSort" class="tab-panel">
+        <div class="section-card">
+          <p id="sortCourseTitle" class="section-title">コースを選ぶ</p>
+          <div id="sortCourseList" class="mode-list"></div>
+        </div>
+        <button id="startSortBtn" class="primary-btn" type="button">高速仕分けをスタート！</button>
+        <button id="weakSortBtn" class="weak-btn" type="button" style="display:none;">
+          🔥 弱点だけ復習（<span id="weakSortCount">0</span>問）
+        </button>
+        <div id="sortBestText" class="best-record"></div>
+      </div>
+
+      <!-- タブ③：📖 まとめ図鑑 -->
+      <div id="panelSummary" class="tab-panel">
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">① 国試の5大鉄則カード</p>
+          <div id="summaryRules" class="rules-stack"></div>
+        </div>
+
+        <div class="section-card" style="padding:12px;">
+          <p id="summaryTableTitle" class="section-title">② 頻出一覧表</p>
+          <div id="summaryTableWrap" class="table-scroll"></div>
+        </div>
+
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">
+            <span id="summaryCheatTitle">③ 全項目チートシート（検索・フィルタ）</span>
+            <span id="summaryCountText" style="color:var(--accent);">0項目</span>
+          </p>
+          <input id="summarySearch" class="search-input" type="search" placeholder="キーワード検索…">
+          <div id="summaryFilters" class="filter-chips"></div>
+          <div id="cheatList" class="cheat-list"></div>
+        </div>
+
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">④ 授業内グループ学習お題（3問）</p>
+          <div id="summaryGroupTopics"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. プレイ画面（⚡ マッチング）
+         ========================================== -->
+    <section id="matchPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="matchTimer">0.0</span>秒</span>
+        <span>残り <span id="matchRemaining">0</span>ペア</span>
+        <span class="combo-badge">🔥 <span id="matchCombo">0</span>連続</span>
+      </div>
+      <div class="progress-track"><div id="matchProgressBar" class="progress-fill" style="width:0%;"></div></div>
+      <div class="board">
+        <div class="column"><div class="col-header">用語・部位・疾患</div><div id="matchLeftCol" class="column"></div></div>
+        <div class="column"><div class="col-header">適応・特徴・基準</div><div id="matchRightCol" class="column"></div></div>
+      </div>
+      <div id="matchHintToast" class="hint-toast"></div>
+      <button id="quitMatchBtn" class="secondary-btn" type="button">メニューに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         4. プレイ画面（🎯 高速仕分け）
+         ========================================== -->
+    <section id="sortPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="sortTimer">0.0</span>秒</span>
+        <span>問題 <span id="sortProgress">1 / 14</span></span>
+        <span class="miss-badge">ミス <span id="sortMiss">0</span>回</span>
+      </div>
+      <div class="progress-track"><div id="sortProgressBar" class="progress-fill" style="width:0%;"></div></div>
+      <div class="question-stage">
+        <div id="sortPromptCard" class="prompt-card">
+          <span id="sortCatPill" class="category-pill">仕分け</span>
+          <div id="sortPromptText" class="prompt-text">問題文</div>
+        </div>
+        <div id="sortChoiceWrap" class="choice-row-2"></div>
+        <div id="sortKeyGuide" class="key-guide">PCはキーボードの「←」「→」キーでも操作できます</div>
+      </div>
+      <div id="sortHintToast" class="hint-toast"></div>
+      <button id="quitSortBtn" class="secondary-btn" type="button">メニューに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         5. 共通リザルト画面
+         ========================================== -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="newRecordBadge" class="new-record-badge" style="display:none;">🎉 ベスト記録更新！</div>
+        <div style="font-size:0.78rem; font-weight:700; color:var(--muted);">クリアランク</div>
+        <div id="rankBadge" class="rank-badge S">S</div>
+        <div id="resultSub" style="font-size:0.83rem; font-weight:800;"></div>
+        <div class="stats-row">
+          <div>クリアタイム<strong id="finalTime">0.0秒</strong></div>
+          <div>ミス回数<strong id="finalMiss">0回</strong></div>
+          <div><span id="finalThirdLabel">正答率</span><strong id="finalThirdValue">100%</strong></div>
+        </div>
+      </div>
+      <div class="section-card">
+        <p id="reviewSectionTitle" class="section-title">今回ミスした項目</p>
+        <div id="reviewList"></div>
+      </div>
+      <button id="retryBtn" class="primary-btn" type="button">もう一度チャレンジ</button>
+      <button id="backHomeBtn" class="secondary-btn" type="button">メニューに戻る</button>
+    </section>
+
+    <footer>&copy;Created by Shunsuke Usui</footer>
+  </div>
+
+  <!-- ==========================================
+       6. 国家試験 過去問モード（全画面オーバーレイ）
+       ========================================== -->
+  <div id="kokushiOverlay" class="kokushi-overlay" role="dialog" aria-modal="true" aria-label="国家試験過去問モード">
+    <div class="kokushi-inner">
+      <div id="kokushiStartView" class="kokushi-view active">
+        <button id="kokushiCloseBtn" class="secondary-btn" type="button">← 基礎学習に戻る</button>
+        <div class="kokushi-hero-card">
+          <h2 id="kHeroTitle" class="kokushi-hero-title">🎓 国家試験 過去問モード</h2>
+          <div class="kokushi-progress-row">
+            <span id="kokushiStartProgressText">クリア済 0 / 57問</span>
+            <span id="kokushiStartProgressPct">0%</span>
+          </div>
+          <div class="kokushi-progress-track">
+            <div id="kokushiStartProgressBar" class="kokushi-progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+        <div class="section-card" style="display:flex; flex-direction:column; gap:8px;">
+          <p class="section-title" style="margin-bottom:2px;">コースを選ぶ</p>
+          <div id="kCourseButtonsWrap" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+      </div>
+
+      <div id="kokushiPlayView" class="kokushi-view">
+        <div class="kokushi-play-header">
+          <div class="kokushi-meta-group">
+            <span id="kMetaBadge" class="kokushi-meta-badge">問1（第42回 午前 18）</span>
+            <span id="kTypeBadge" class="kokushi-type-badge single">1つ選べ</span>
+            <span id="kImgBadge" class="kokushi-img-badge" style="display:none;">🖼️ 図あり</span>
+          </div>
+          <span id="kPlayProgress" style="color:var(--muted);">1 / 57</span>
+        </div>
+        <div class="kokushi-question-card">
+          <p id="kQuestionText" class="kokushi-question-text"></p>
+          <div id="kImgSlot" class="img-slot-wrap" style="display:none;"></div>
+        </div>
+        <div id="kChoicesList" class="kokushi-choices-list"></div>
+        <button id="kSubmitBtn" class="primary-btn" type="button" disabled>解答を決定</button>
+        <div id="kExplainCard" class="kokushi-explain-card">
+          <div id="kJudgeTitle" class="kokushi-judge-title"></div>
+          <div id="kPointBox" class="kokushi-point-box"></div>
+          <button id="kNextBtn" class="kokushi-next-btn" type="button">次の問題へ ▶</button>
+        </div>
+        <button id="kQuitBtn" class="secondary-btn" type="button">過去問トップに戻る</button>
+      </div>
+
+      <div id="kokushiResultView" class="kokushi-view">
+        <div class="result-hero">
+          <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">国試過去問 チャレンジ結果</div>
+          <div id="kRankBadge" class="rank-badge S">S</div>
+          <div id="kResultSub" style="font-size:0.84rem; font-weight:800;"></div>
+          <div class="stats-row">
+            <div>正答数<strong id="kFinalScore">0 / 10問</strong></div>
+            <div>正答率<strong id="kFinalRate">0%</strong></div>
+            <div>累計クリア<strong id="kFinalCleared">0 / 57問</strong></div>
+          </div>
+        </div>
+        <div class="section-card">
+          <p id="kMissTitle" class="section-title">今回間違えた問題</p>
+          <div id="kMissList"></div>
+        </div>
+        <button id="kResultWeakBtn" class="weak-btn" type="button" style="display:none;">🔥 今回の間違いを復習（<span id="kResultWeakCount">0</span>問）</button>
+        <button id="kToTopBtn" class="kokushi-next-btn" type="button">過去問トップへ</button>
+        <button id="kResultBackBtn" class="secondary-btn" type="button">← 基礎学習に戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       7. 過去問画像の配置ガイドモーダル（全33問一覧）
+       ========================================== -->
+  <div id="imgGuideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="imgGuideTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="imgGuideTitle" class="modal-title">🖼️ 過去問画像の配置ガイド（全33問）</h2>
+        <button id="closeImgGuideBtn" class="modal-close" type="button" aria-label="閉じる">✕</button>
+      </div>
+      <div style="font-size:0.79rem; color:var(--text-sub); line-height:1.58;">
+        このHTMLファイルと同じフォルダに <code>images</code> フォルダを作成し、下の表のファイル名（<code>.png</code>・<code>.jpg</code>・<code>.webp</code> のいずれか）で画像を置くと、過去問画面に自動で表示されます。<br>
+        表示された画像をタップすると全画面で拡大できます。
+      </div>
+      <div class="table-scroll">
+        <table class="cheat-table">
+          <thead><tr><th>ファイル名</th><th>分野</th><th>問題番号・出題回</th><th>図・写真の内容メモ</th></tr></thead>
+          <tbody id="imgGuideTbody"></tbody>
+        </table>
+      </div>
+      <button id="closeImgGuideBtn2" class="primary-btn" type="button">閉じる</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       8. 画像拡大ライトボックスモーダル
+       ========================================== -->
+  <div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="画像拡大表示">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="拡大画像">
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. 切断・義肢マスター データ（マッチング32ペア・仕分け44問・まとめ・過去問57問）
+       ========================================================================= */
+    const PROS_MATCH = [
+      // コース1：パーツ名称＆役割（8ペア）
+      { id:"pm01", course:"c1", cat:"パーツ名称＆役割", left:"ソケット", right:"切断部の長さを代償し、力と運動を伝達する", hint:"断端に直接適合させる土台。" },
+      { id:"pm02", course:"c1", cat:"パーツ名称＆役割", left:"ケーブル", right:"体内力源の動きを手先具へ伝達する", hint:"前腕は単式、上腕は複式ケーブル。" },
+      { id:"pm03", course:"c1", cat:"パーツ名称＆役割", left:"ケーブルハウジング", right:"ケーブルを覆う外筒（長すぎると手先具が開かない）", hint:"肘90°で開かない時はハウジングを短縮！" },
+      { id:"pm04", course:"c1", cat:"パーツ名称＆役割", left:"リテーナー", right:"ハウジングを支持し角度を調節する（開閉を容易に）", hint:"ハーネスの装着感向上ではない！" },
+      { id:"pm05", course:"c1", cat:"パーツ名称＆役割", left:"ベースプレート", right:"リテーナーをソケットや前腕支持部へ固定する台座", hint:"第46回・第60回で図出題。" },
+      { id:"pm06", course:"c1", cat:"パーツ名称＆役割", left:"三頭筋カフ（上腕カフ）", right:"前腕義手で上腕に装着しハーネスと継手を連結", hint:"前腕義手の上腕支持部。" },
+      { id:"pm07", course:"c1", cat:"パーツ名称＆役割", left:"手継手", right:"手先具の連結・交換・回旋・角度固定を行う", hint:"手先具の開閉効率を直接上げる部品ではない。" },
+      { id:"pm08", course:"c1", cat:"パーツ名称＆役割", left:"屈曲手継手", right:"両側前腕切断者の正中動作（ジッパー・トイレ等）に適応", hint:"手関節掌屈・橈屈位へ角度を変えて固定できる。" },
+
+      // コース2：切断レベル×肘継手・ソケット（8ペア）
+      { id:"pm09", course:"c2", cat:"切断レベル×継手", left:"倍動肘ヒンジ継手＋スプリットソケット", right:"前腕極短断端（断端の屈曲角を2倍に増幅）", hint:"肘屈曲制限のある前腕極短断端の鉄板！" },
+      { id:"pm10", course:"c2", cat:"切断レベル×継手", left:"能動単軸肘ブロック継手", right:"上腕標準断端〜肩離断（ケーブルで固定・解除を交互に切替）", hint:"前腕切断には使わない！" },
+      { id:"pm11", course:"c2", cat:"切断レベル×継手", left:"たわみ式肘継手", right:"前腕長断端・中断端・手関節離断（前腕回内外を温存）", hint:"前腕極短断端には不適。" },
+      { id:"pm12", course:"c2", cat:"切断レベル×継手", left:"単軸肘ヒンジ継手", right:"前腕中〜短断端・肘離断（能動肘ヒンジ）", hint:"肘の安定性を高める金属ヒンジ。" },
+      { id:"pm13", course:"c2", cat:"切断レベル×継手", left:"肘プーリーユニット", right:"上腕短断端でケーブルのたるみを防ぎ口元へ届かせる", hint:"第50回午後9で出題！" },
+      { id:"pm14", course:"c2", cat:"切断レベル×継手", left:"オープンショルダー式ソケット", right:"上腕標準断端（自己懸垂性の全面接触型）", hint:"短断端では懸垂が難しい。" },
+      { id:"pm15", course:"c2", cat:"切断レベル×継手", left:"ミュンスター式ソケット", right:"前腕短断端（上腕骨顆を包み自己懸垂）", hint:"上腕切断用ではない！" },
+      { id:"pm16", course:"c2", cat:"切断レベル×継手", left:"PTB式 / カナダ式 / Syme義足", right:"下腿切断＝PTB ／ 股離断＝カナダ ／ Syme＝内側有窓等", hint:"Syme切断にKBM式は誤り！" },
+
+      // コース3：適合検査の数値基準（8ペア）
+      { id:"pm17", course:"c3", cat:"適合検査数値", left:"引っ張り荷重（下垂力）安定性", right:"20kgの下垂力に対してソケットのずれ10mm以内", hint:"20mmや30mmずれは不適合！" },
+      { id:"pm18", course:"c3", cat:"適合検査数値", left:"肘継手の能動屈曲角度", right:"135°以上（口元へ届く基準）", hint:"100°や120°は不適合！" },
+      { id:"pm19", course:"c3", cat:"適合検査数値", left:"肘継手を屈曲させる所要力", right:"5kg以内（4.5kgは合格）", hint:"過大な力が必要なら不適合。" },
+      { id:"pm20", course:"c3", cat:"適合検査数値", left:"肘最大屈曲に要する肩屈曲角", right:"35〜45°以下（30°・35°は合格、50°は不適合）", hint:"不適合原因はケーブル長さ・ハーネス調整不良。" },
+      { id:"pm21", course:"c3", cat:"適合検査数値", left:"コントロールケーブル操作効率", right:"50%以上（上腕義手・60%や85%は合格）", hint:"30%や40%は不適合！" },
+      { id:"pm22", course:"c3", cat:"適合検査数値", left:"口元・前ボタンでの手先具開き幅", right:"50%以上（30%・35%・40%は不適合）", hint:"肘90°屈曲位では100%（または70%以上）必要。" },
+      { id:"pm23", course:"c3", cat:"適合検査数値", left:"義手装着時の肩関節可動域基準", right:"屈曲90°・外転90°・伸展30°・回旋45°以上", hint:"第50回午前31で『屈曲90°以上』が正解！" },
+      { id:"pm24", course:"c3", cat:"適合検査数値", left:"上腕義手の長さ＆断端長計測", right:"義手長＝健側母指先端 ／ 上腕長＝肩峰〜外側上顆", hint:"環指や中指先端ではない！" },
+
+      // コース4：断端管理・幻肢・拘縮・筋電義手（8ペア）
+      { id:"pm25", course:"c4", cat:"断端・幻肢・筋電", left:"弾力包帯法（ソフトドレッシング）", right:"遠位→近位へ先端ほど強く巻く・創観察容易・1日4〜5回巻直し", hint:"幅：上肢/下腿10cm、大腿15cm。幻肢予防は不可。" },
+      { id:"pm26", course:"c4", cat:"断端・幻肢・筋電", left:"ギプスソケット法（リジッド）", right:"断端成熟・浮腫予防が早いが創部の観察ができない", hint:"感染創がある場合は創傷治癒を優先。" },
+      { id:"pm27", course:"c4", cat:"断端・幻肢・筋電", left:"幻肢・幻肢痛の特徴", right:"8歳以降に出現・末梢ほど明確・上肢＞下肢・ストレスで悪化", hint:"先天性欠損では出現しない。徐々に消失し得る。" },
+      { id:"pm28", course:"c4", cat:"断端・幻肢・筋電", left:"幻肢痛の軽減・予防", right:"術直後義肢装着法・早期義手訓練・ミラーセラピーが有効", hint:"弾力包帯単独では幻肢予防効果なし。" },
+      { id:"pm29", course:"c4", cat:"断端・幻肢・筋電", left:"大腿切断の好発拘縮", right:"股関節 屈曲・外転・外旋拘縮（内転拘縮ではない！）", hint:"下腿標準切断では膝屈曲拘縮。" },
+      { id:"pm30", course:"c4", cat:"断端・幻肢・筋電", left:"Chopart / Lisfranc切断の変形", right:"足内反尖足（内反変形）を生じやすい", hint:"背屈筋・腓骨筋が切離され下腿三頭筋が残るため。" },
+      { id:"pm31", course:"c4", cat:"断端・幻肢・筋電", left:"筋電義手の特徴", right:"能動より把持力が強い・前腕はハーネス不要・1電極制御可・小児可", hint:"感覚フィードバックはなし。前腕症例が多い。" },
+      { id:"pm32", course:"c4", cat:"断端・幻肢・筋電", left:"義手訓練と両手動作の分担", right:"硬い物→軟らかい物・肘ロック後に開閉・義手＝固定／健手＝操作", hint:"例：義手＝歯ブラシ/野菜押さえ/釘、健手＝歯磨き粉/包丁/ハンマー。" }
+    ];
+
+    const PROS_SORT_A = [
+      { id:"psa01", cat:"適合検査", text:"20kgの下垂力に対してソケットが30mm滑った", ans:"right", hint:"❌ 10mm以内が合格基準！" },
+      { id:"psa02", cat:"適合検査", text:"20kgの下垂力に対してソケットのずれが8mmだった", ans:"left",  hint:"⭕ 10mm以内なので合格！" },
+      { id:"psa03", cat:"適合検査", text:"コントロールケーブルシステムの操作効率が60%であった", ans:"left",  hint:"⭕ 50%以上なので合格！" },
+      { id:"psa04", cat:"適合検査", text:"コントロールケーブルシステムの操作効率が30%であった", ans:"right", hint:"❌ 50%以上が必要！" },
+      { id:"psa05", cat:"適合検査", text:"義手装着時の肘継手の能動屈曲角度が120°であった", ans:"right", hint:"❌ 135°以上が合格基準！" },
+      { id:"psa06", cat:"適合検査", text:"義手装着時の肘継手の能動屈曲角度が140°であった", ans:"left",  hint:"⭕ 135°以上なので合格！" },
+      { id:"psa07", cat:"適合検査", text:"肘継手を屈曲させるために必要な力が4.5kgであった", ans:"left",  hint:"⭕ 5kg以内なので合格！" },
+      { id:"psa08", cat:"適合検査", text:"肘継手を最大屈曲させるための肩屈曲角度が35°であった", ans:"left",  hint:"⭕ 45°以下（35〜45°）なので合格！" },
+      { id:"psa09", cat:"適合検査", text:"肘継手を完全屈曲させるための肩屈曲角度が50°であった", ans:"right", hint:"❌ 45°以下が基準！" },
+      { id:"psa10", cat:"適合検査", text:"口元での手先具（フック）の最大開き幅が35%であった", ans:"right", hint:"❌ 口元・前ボタンでは50%以上が必要！" },
+      { id:"psa11", cat:"適合検査", text:"口元での手先具の最大開き幅が55%であった", ans:"left",  hint:"⭕ 50%以上なので合格！" },
+      { id:"psa12", cat:"適合検査", text:"肘90°屈曲位での手先具の最大開き効率が100%であった", ans:"left",  hint:"⭕ 肘90°では100%開くことが基準！" },
+      { id:"psa13", cat:"適合検査", text:"上腕義手装着下垂時の長さが健側の環指先端と同じ", ans:"right", hint:"❌ 健側の『母指先端』と同じ長さが基準！" },
+      { id:"psa14", cat:"適合検査", text:"上腕義手装着時の肩関節屈曲可動域が90°以上ある", ans:"left",  hint:"⭕ 屈曲90°・外転90°・伸展30°・回旋45°以上！" }
+    ];
+
+    const PROS_SORT_B = [
+      { id:"psb01", cat:"義手比較", text:"把持力がより強く、爪切り動作などが行いやすい", ans:"right", hint:"筋電義手（電動）はON/OFFで強い把持力を発揮できる！" },
+      { id:"psb02", cat:"義手比較", text:"前腕切断用ではハーネスを必要としない（自己懸垂）", ans:"right", hint:"前腕筋電義手はハーネス不要！" },
+      { id:"psb03", cat:"義手比較", text:"8字ハーネスとコントロールケーブルで体内力源を伝える", ans:"left",  hint:"能動義手の基本構造！" },
+      { id:"psb04", cat:"義手比較", text:"長短橈側手根伸筋（開）と尺側手根屈筋（閉）の筋電位を使う", ans:"right", hint:"筋電義手の代表的な信号源！" },
+      { id:"psb05", cat:"義手比較", text:"1つの電極（1ch）でも開閉制御が可能である", ans:"right", hint:"マイコン制御により1電極でも開閉可能（第58回午後25）！" },
+      { id:"psb06", cat:"義手比較", text:"軽量・安価で耐久性が高く、水仕事や釘打ち作業向き", ans:"left",  hint:"能動義手（能動フック）の強み！" },
+      { id:"psb07", cat:"義手比較", text:"肘90°屈曲位で開かない原因にケーブルハウジング長すぎがある", ans:"left",  hint:"能動義手特有の適合トラブル！" },
+      { id:"psb08", cat:"義手比較", text:"小児（乳幼児〜）にも電動ハンドが積極的に使用される", ans:"right", hint:"小児用筋電義手も存在する！" },
+      { id:"psb09", cat:"義手比較", text:"手先具の開閉に肩甲骨外転や肩屈曲の力源を使う", ans:"left",  hint:"能動義手の体内力源！" },
+      { id:"psb10", cat:"義手比較", text:"五指独立駆動型のハンドが実用化されている", ans:"right", hint:"筋電義手（多機能電動ハンド）の特徴！" },
+      { id:"psb11", cat:"義手比較", text:"肘継手をロックした後に、手先具の開閉操作を行う", ans:"left",  hint:"上腕能動義手の基本操作手順！" },
+      { id:"psb12", cat:"義手比較", text:"ケーブルを介して間接的に張力フィードバックを得やすい", ans:"left",  hint:"能動義手はハーネス張力から感覚フィードバックを得やすい。" }
+    ];
+
+    const PROS_SORT_C = [
+      { id:"psc01", cat:"義手操作", text:"上腕義手では肘ロックを解除して手先具を開閉する練習を行う。", ans:"right", hint:"❌ 肘をロックした『後』に手先具を開閉する！" },
+      { id:"psc02", cat:"義手訓練", text:"手先具のつまみ・把持訓練は硬い物から軟らかい物へと進める。", ans:"left",  hint:"⭕ 軟らかい物は潰しやすく力加減が難しいため硬い物から！" },
+      { id:"psc03", cat:"適合不良", text:"肘90°で手先具が開かないときはケーブルハウジングを短くする。", ans:"left",  hint:"⭕ ハウジングが長すぎるとケーブルが緩み開かない！" },
+      { id:"psc04", cat:"適合不良", text:"肘90°で手先具が開かない原因に、残存肢（健側）の肩甲帯筋力低下がある。", ans:"left",  hint:"⭕ 第47回・55回・59回・61回で超頻出！" },
+      { id:"psc05", cat:"弾力包帯", text:"断端の弾力包帯は中枢部から末梢部へ向けて巻く。", ans:"right", hint:"❌ 必ず『遠位（末梢）から近位（中枢）』へ先端ほど強く巻く！" },
+      { id:"psc06", cat:"弾力包帯", text:"弾力包帯法はギプスソケット法に比べて創部の観察が容易である。", ans:"left",  hint:"⭕ 巻き直しは必要だが創観察しやすいのが長所！" },
+      { id:"psc07", cat:"弾力包帯", text:"弾力包帯は幻肢予防の効果がある。", ans:"right", hint:"❌ 弾力包帯単独では幻肢は防げない（術直後義肢装着法が有効）。" },
+      { id:"psc08", cat:"幻肢",     text:"幻肢は近位部よりも四肢末梢部（遠位部）を明確に感じる。", ans:"left",  hint:"⭕ 大脳感覚野の支配領域が広い末梢部ほど明確！" },
+      { id:"psc09", cat:"幻肢",     text:"幻肢は上肢切断よりも下肢切断で強く現れる。", ans:"right", hint:"❌ 感覚野の広い『上肢切断』の方が強く現れる！" },
+      { id:"psc10", cat:"小児切断", text:"先天性四肢欠損でも幻肢痛が強く出現する。", ans:"right", hint:"❌ 先天性欠損や6〜8歳未満では幻肢は生じない！" },
+      { id:"psc11", cat:"小児切断", text:"先天性一側上肢欠損では二次性障害として側弯症がみられやすい。", ans:"left",  hint:"⭕ 第46回・第60回で出題！" },
+      { id:"psc12", cat:"拘縮",     text:"大腿標準切断では股関節内転拘縮を生じやすい。", ans:"right", hint:"❌ 股関節『屈曲・外転・外旋』拘縮を生じやすい！" },
+      { id:"psc13", cat:"拘縮",     text:"Chopart関節離断では足内反変形（拘縮）を生じやすい。", ans:"left",  hint:"⭕ Lisfranc離断も同様に足内反尖足を生じやすい！" },
+      { id:"psc14", cat:"ソケット", text:"Syme切断にはKBM式ソケットを処方する。", ans:"right", hint:"❌ Syme切断にはSyme義足（内側有窓式など）。KBMは下腿切断！" },
+      { id:"psc15", cat:"切断名称", text:"フォークォーター切断は上肢（肩甲胸郭間）の切断である。", ans:"left",  hint:"⭕ Boyd・Syme・Pirogoff・Chopartはすべて下肢（足部）！" },
+      { id:"psc16", cat:"両手動作", text:"片側前腕義手で歯磨き粉をつけるとき、義手で歯ブラシを持つ。", ans:"left",  hint:"⭕ 義手＝固定（歯ブラシ）、健手＝操作（歯磨き粉）！" },
+      { id:"psc17", cat:"肘離断",   text:"肘離断患者の上腕能動義手適合判定では『回旋力に対する安定性』は実施しない。", ans:"left",  hint:"⭕ 肘離断は上腕骨顆の膨らみにより回旋が自然に安定するため！" },
+      { id:"psc18", cat:"筋電義手", text:"筋電義手は前腕義手より上腕義手の症例が多い。", ans:"right", hint:"❌ 片側前腕切断が最も多い適応！" }
+    ];
+
+    const PROS_RULES = [
+      { t:"① 上腕義手・適合検査の暗記数値7選", b:"①下垂力20kgでずれ<strong>10mm以内</strong> ②肘能動屈曲<strong>135°以上</strong> ③肘屈曲所要力<strong>5kg以内</strong> ④肘屈曲時の肩屈曲<strong>35〜45°以下</strong> ⑤ケーブル効率<strong>50%以上</strong> ⑥口元・前ボタン開き<strong>50%以上</strong> ⑦肘90°開き<strong>100%</strong>（肩ROM：屈曲90°・外転90°・伸展30°・回旋45°）。" },
+      { t:"② 肘90°屈曲位で手先具が開かない2大原因", b:"<strong>①ケーブルハウジングが長すぎる</strong>（対応：ハウジングを短縮） <strong>②残存肢（健側）の肩甲帯筋力低下</strong>。その他、フックのゴムが強すぎる・ハーネス調整不良。" },
+      { t:"③ 肘継手4種の適応早見", b:"前腕長〜中断端＝<strong>たわみ式</strong> ／ 前腕中〜短断端＝<strong>単軸肘ヒンジ</strong> ／ 前腕極短断端＝<strong>倍動肘ヒンジ＋スプリットソケット</strong> ／ 上腕標準〜肩離断＝<strong>能動単軸肘ブロック継手</strong>。" },
+      { t:"④ 弾力包帯法 vs ギプスソケット法", b:"<strong>弾力包帯</strong>＝遠位→近位へ先端ほど強く・1日4〜5回巻直し・幅（上肢10cm/大腿15cm）・<strong>創観察容易</strong>。<strong>ギプスソケット</strong>＝成熟早いが創観察不可。" },
+      { t:"⑤ 幻肢・小児切断・好発拘縮の定番", b:"幻肢＝<strong>8歳以降</strong>・<strong>末梢明確</strong>・<strong>上肢＞下肢</strong>・術直後義肢装着法やミラーセラピー有効。先天性上肢欠損＝<strong>側弯症</strong>。大腿切断＝<strong>股屈曲・外転・外旋拘縮</strong>、Chopart/Lisfranc＝<strong>足内反変形</strong>。" }
+    ];
+
+    const PROS_TABLE_HTML = `
+      <table class="cheat-table">
+        <thead><tr><th>切断レベル</th><th>主なソケット・継手</th><th>好発拘縮・特徴</th></tr></thead>
+        <tbody>
+          <tr><td class="cell-head">上腕短〜標準断端</td><td>差し込み式/オープンショルダー・<strong>能動単軸肘ブロック</strong>（短断端は肘プーリー）</td><td>先天性・小児は<strong>側弯症</strong>に注意</td></tr>
+          <tr><td class="cell-head">肘離断</td><td>能動肘ヒンジ継手</td><td>回旋安定性が高く適合検査の回旋チェック不要</td></tr>
+          <tr><td class="cell-head">前腕極短断端</td><td><strong>スプリットソケット＋倍動肘ヒンジ</strong></td><td>肘屈曲・回外拘縮（屈曲角を2倍に増幅）</td></tr>
+          <tr><td class="cell-head">前腕短〜長断端</td><td>ミュンスター式(短) / たわみ式(長) / 屈曲手継手(両側)</td><td>中断端は回内拘縮。筋電義手の最多適応</td></tr>
+          <tr><td class="cell-head">大腿標準切断</td><td>坐骨収納型・四辺形ソケット</td><td><strong>股屈曲・外転・外旋拘縮</strong>（弾力包帯15cm）</td></tr>
+          <tr><td class="cell-head">下腿・Syme・足部</td><td>PTB/KBM(下腿)・Syme義足・足部義足</td><td>下腿＝膝屈曲拘縮 ／ Chopart・Lisfranc＝<strong>足内反尖足</strong></td></tr>
+        </tbody>
+      </table>`;
+
+    const PROS_TOPICS = [
+      { q:"上腕能動義手の適合検査で『肘90°屈曲位で手先具が完全に開かない』とき、考えられる2大原因と対応策を30秒で説明しよう！", a:"①<strong>ケーブルハウジングが長すぎる</strong>（対応：ハウジングを短くする） ②<strong>残存肢（健側）の肩甲帯の筋力低下</strong>（肩甲骨外転など）。フックのゴムが強すぎる場合も開かなくなります。" },
+      { q:"前腕極短断端（25〜30%残存・肘屈曲制限あり）と、上腕標準断端（40%以上）で選択する『肘継手』の違いを説明しよう！", a:"前腕極短断端では断端の屈曲角を2倍にする<strong>倍動肘ヒンジ継手（＋スプリットソケット）</strong>、上腕標準断端以上ではケーブルで固定・解除を切り替える<strong>能動単軸肘ブロック継手</strong>を選択します。" },
+      { q:"『弾力包帯法』と『ギプスソケット法』のメリット・デメリット、および幻肢の特徴3つを1分で説明しよう！", a:"弾力包帯法は<strong>創観察が容易</strong>（欠点：頻回に巻き直し必要、遠位→近位へ巻く）。ギプスソケット法は断端成熟が早いが創観察不可。幻肢は<strong>①8歳以降に出現 ②末梢ほど明確 ③上肢＞下肢</strong>が特徴です。" }
+    ];
+
+    /* =========================================================================
+       2. 装具・スプリントマスター データ（マッチング28ペア・仕分け41問・まとめ・過去問33問）
+       ========================================================================= */
+    const ORTH_MATCH = [
+      // コース1：末梢神経麻痺＆頸髄損傷×装具（10ペア）
+      { id:"om01", course:"c1", cat:"神経麻痺＆脊損", left:"正中神経『低位』麻痺（手根管）", right:"短対立装具（Bennett型：母指を対立位に保持）", hint:"猿手変形・母指球萎縮に対して使用。" },
+      { id:"om02", course:"c1", cat:"神経麻痺＆脊損", left:"正中神経『高位』麻痺", right:"長対立装具（Rancho型）・手関節駆動型把持装具（RIC型）", hint:"手関節コントロールも困難なため前腕まで覆う長対立！" },
+      { id:"om03", course:"c1", cat:"神経麻痺＆脊損", left:"尺骨神経麻痺（肘部管・鷲手）", right:"虫様筋カフ・ナックルベンダー（MP屈曲保持）", hint:"環・小指のMP過伸展（鷲手）を3点固定で矯正！" },
+      { id:"om04", course:"c1", cat:"神経麻痺＆脊損", left:"橈骨神経麻痺（下垂手）", right:"コックアップ・Thomas・Oppenheimer・逆ナックルベンダー", hint:"手関節背屈・MP伸展を補助！" },
+      { id:"om05", course:"c1", cat:"神経麻痺＆脊損", left:"頸髄損傷 C4レベル", right:"BFO（移動式上肢支持装具）・マウススティック", hint:"上肢の随意運動がほぼないため環境制御・BFO。" },
+      { id:"om06", course:"c1", cat:"神経麻痺＆脊損", left:"頸髄損傷 C5レベル", right:"ラチェット装具（手関節・手指の自動運動なし）", hint:"太柄スプーンは手指把持不可のため不適！" },
+      { id:"om07", course:"c1", cat:"神経麻痺＆脊損", left:"頸髄損傷 C6レベル", right:"RIC型/Rancho型把持装具（テノデーシス）・ナックルベンダー", hint:"手関節背屈力を利用してつまみ動作を行う！" },
+      { id:"om08", course:"c1", cat:"神経麻痺＆脊損", left:"頸髄損傷 C7レベル", right:"短対立装具・ナックルベンダー・ホルダー付きスプーン", hint:"手指伸展は可能だが母指対立が不能。" },
+      { id:"om09", course:"c1", cat:"神経麻痺＆脊損", left:"脊髄損傷 L4レベル", right:"短下肢装具（大腿四頭筋が残存）", hint:"長下肢装具は不要！" },
+      { id:"om10", course:"c1", cat:"神経麻痺＆脊損", left:"脊髄損傷 S1レベル", right:"靴型装具（足関節底屈・背屈がほぼ残存）", hint:"短下肢装具ではなく靴型装具！" },
+
+      // コース2：装具パーツ＆静的/動的分類（9ペア）
+      { id:"om11", course:"c2", cat:"部品＆静的/動的", left:"Cバー / ウェブスペーサ", right:"母指を掌側外転位に保持（母指内転拘縮を予防）", hint:"母指内転位保持ではない！" },
+      { id:"om12", course:"c2", cat:"部品＆静的/動的", left:"対立バー", right:"母指を対立位に保持する", hint:"第1中手骨を掌側外転・対立位へ。" },
+      { id:"om13", course:"c2", cat:"部品＆静的/動的", left:"手掌バー", right:"手掌の横アーチを保持する", hint:"母指内転ではない！" },
+      { id:"om14", course:"c2", cat:"部品＆静的/動的", left:"虫様筋バー（虫様筋カフ）", right:"環・小指などのMP関節を屈曲位に保持する", hint:"尺骨神経麻痺（鷲手）のMP過伸展を防止。" },
+      { id:"om15", course:"c2", cat:"部品＆静的/動的", left:"アウトリガー", right:"ゴムバンド等で母指・手指を伸展・外転方向へ牽引", hint:"動的装具の代表的な牽引パーツ。" },
+      { id:"om16", course:"c2", cat:"部品＆静的/動的", left:"指用ナックルベンダー", right:"PIP関節の屈曲を補助し伸展拘縮を予防する", hint:"第52回・61回で出題！" },
+      { id:"om17", course:"c2", cat:"部品＆静的/動的", left:"フレクサーヒンジ・スプリント", right:"手関節の『背屈』機能を利用した把持（つまみ）動作", hint:"手関節屈曲ではなく『背屈』！" },
+      { id:"om18", course:"c2", cat:"部品＆静的/動的", left:"静的装具（スタティック）", right:"長対立装具・短対立装具・コックアップ装具（固定・保護）", hint:"可動部やゴム牽引を持たない。" },
+      { id:"om19", course:"c2", cat:"部品＆静的/動的", left:"動的装具（ダイナミック）", right:"RIC型把持装具・Thomas型・Oppenheimer型（運動補助）", hint:"第56回午前28で静的vs動的が出題！" },
+
+      // コース3：熱傷安全肢位・型紙・疾患別装具（9ペア）
+      { id:"om20", course:"c3", cat:"熱傷・型紙・疾患", left:"手背熱傷の急性期安全肢位", right:"手関節背屈20〜30°・MP屈曲50〜70°・PIP/DIP伸展・母指掌側外転", hint:"内在筋プラス位（手背の瘢痕拘縮予防）！" },
+      { id:"om21", course:"c3", cat:"熱傷・型紙・疾患", left:"背側コックアップ型紙トレース", right:"手掌を下にして置き、尺骨茎状突起・前腕遠位1/3をマーク（幅2倍）", hint:"手背を下にするのは誤り！" },
+      { id:"om22", course:"c3", cat:"熱傷・型紙・疾患", left:"短対立スプリントの設計", right:"母指はIP皮線まで・手背部にかからず・母指を示指と対立位", hint:"指腹まで覆う・前腕2/3までは誤り！" },
+      { id:"om23", course:"c3", cat:"熱傷・型紙・疾患", left:"Functional brace（機能的装具）", right:"上腕骨骨幹部骨折に適応（肩・肘の拘縮を予防）", hint:"受傷2〜3週後から装着（第50回・51回出題）。" },
+      { id:"om24", course:"c3", cat:"熱傷・型紙・疾患", left:"肩外転装具", right:"腱板断裂術後に適応（修復腱の緊張を軽減）", hint:"第50回午前10で出題。" },
+      { id:"om25", course:"c3", cat:"熱傷・型紙・疾患", left:"パンケーキ型装具", right:"片麻痺の手指屈曲拘縮（衛生困難）の良肢位保持", hint:"第58回午後11で出題！" },
+      { id:"om26", course:"c3", cat:"熱傷・型紙・疾患", left:"PEライト製手関節軟性装具", right:"関節リウマチ（RA）ステージⅣ末期の手関節保護", hint:"動きを妨げにくい発泡ポリエチレン軟性装具。" },
+      { id:"om27", course:"c3", cat:"熱傷・型紙・疾患", left:"短下肢装具（3点固定）", right:"痙直型CPの反張膝・片麻痺の内反尖足（膝折れなし）に適応", hint:"足継手を背屈調整して反張膝も制御できる。" },
+      { id:"om28", course:"c3", cat:"熱傷・型紙・疾患", left:"バディスプリント", right:"手指の側副靱帯損傷などで患指と隣接健指を一緒に固定", hint:"尺骨神経麻痺（鷲手）ではない。" }
+    ];
+
+    const ORTH_SORT_A = [
+      { id:"osa01", cat:"3大神経麻痺", text:"短対立装具（Bennett型）", ans:"1", hint:"正中神経（低位）麻痺に適応！" },
+      { id:"osa02", cat:"3大神経麻痺", text:"長対立装具（Rancho型）", ans:"1", hint:"正中神経（高位）麻痺に適応！" },
+      { id:"osa03", cat:"3大神経麻痺", text:"虫様筋カフ", ans:"2", hint:"尺骨神経麻痺（鷲手）に適応！" },
+      { id:"osa04", cat:"3大神経麻痺", text:"ナックルベンダー（鷲手のMP屈曲矯正）", ans:"2", hint:"尺骨神経麻痺のMP過伸展に3点固定で適応！" },
+      { id:"osa05", cat:"3大神経麻痺", text:"コックアップ・スプリント", ans:"3", hint:"橈骨神経麻痺（下垂手）に適応！" },
+      { id:"osa06", cat:"3大神経麻痺", text:"Thomas（トーマス）型懸垂装具", ans:"3", hint:"橈骨神経麻痺に適応！" },
+      { id:"osa07", cat:"3大神経麻痺", text:"Oppenheimer（オッペンハイマー）型装具", ans:"3", hint:"橈骨神経麻痺に適応！" },
+      { id:"osa08", cat:"3大神経麻痺", text:"逆ナックルベンダー（MP伸展補助）", ans:"3", hint:"橈骨神経麻痺のMP伸展補助に適応！" },
+      { id:"osa09", cat:"3大神経麻痺", text:"手根管症候群（母指球萎縮・猿手）", ans:"1", hint:"正中神経低位麻痺！" },
+      { id:"osa10", cat:"3大神経麻痺", text:"肘部管症候群（環・小指しびれ・鷲手）", ans:"2", hint:"尺骨神経麻痺！" },
+      { id:"osa11", cat:"3大神経麻痺", text:"短母指外転筋・母指対立筋・第1/2虫様筋の麻痺", ans:"1", hint:"正中神経支配筋！" },
+      { id:"osa12", cat:"3大神経麻痺", text:"円回内筋・橈側手根屈筋・浅指屈筋・長母指屈筋の麻痺", ans:"1", hint:"正中神経高位麻痺（第57回午前3）！" },
+      { id:"osa13", cat:"3大神経麻痺", text:"手内筋萎縮・環/小指のMP過伸展＋IP屈曲", ans:"2", hint:"尺骨神経麻痺（鷲手変形）！" },
+      { id:"osa14", cat:"3大神経麻痺", text:"下垂手（手関節背屈・手指MP伸展不能）", ans:"3", hint:"橈骨神経麻痺！" },
+      { id:"osa15", cat:"3大神経麻痺", text:"母指と示指の指尖つまみ不能＋示指・中指のしびれ", ans:"1", hint:"正中神経麻痺（第50回午前12）！" }
+    ];
+
+    const ORTH_SORT_B = [
+      { id:"osb01", cat:"静的 vs 動的", text:"長対立装具（Rancho型）", ans:"left",  hint:"静的装具（固定・良肢位保持）！" },
+      { id:"osb02", cat:"静的 vs 動的", text:"短対立装具（Bennett型）", ans:"left",  hint:"静的装具（母指対立位保持）！" },
+      { id:"osb03", cat:"静的 vs 動的", text:"コックアップ（カックアップ）装具", ans:"left",  hint:"静的装具（手関節背屈位固定）！" },
+      { id:"osb04", cat:"静的 vs 動的", text:"標準型夜間用スプリント（安静固定）", ans:"left",  hint:"静的装具！" },
+      { id:"osb05", cat:"静的 vs 動的", text:"パンケーキ型装具（屈曲拘縮の保持）", ans:"left",  hint:"静的装具！" },
+      { id:"osb06", cat:"静的 vs 動的", text:"RIC型手関節駆動把持装具", ans:"right", hint:"動的装具（テノデーシスによる把持補助）！" },
+      { id:"osb07", cat:"静的 vs 動的", text:"Thomas（トーマス）型懸垂装具", ans:"right", hint:"動的装具（ゴム/バネで伸展補助）！" },
+      { id:"osb08", cat:"静的 vs 動的", text:"Oppenheimer（オッペンハイマー）型装具", ans:"right", hint:"動的装具（ピアノ線等で手関節・MP伸展補助）！" },
+      { id:"osb09", cat:"静的 vs 動的", text:"ナックルベンダー（MP屈曲補助）", ans:"right", hint:"動的装具（ゴムバンドでMP屈曲を補助）！" },
+      { id:"osb10", cat:"静的 vs 動的", text:"逆ナックルベンダー（MP伸展補助）", ans:"right", hint:"動的装具（MP伸展を補助）！" }
+    ];
+
+    const ORTH_SORT_C = [
+      { id:"osc01", cat:"部品",   text:"Cバーは母指を『内転位』に保持する。", ans:"right", hint:"❌ 内転予防のため『掌側外転位』に保持する！" },
+      { id:"osc02", cat:"部品",   text:"虫様筋バーは環・小指のMP関節を屈曲位に保持する。", ans:"left",  hint:"⭕ 鷲手変形のMP過伸展を防ぐ！" },
+      { id:"osc03", cat:"部品",   text:"手掌バーは手掌の横アーチを保持する。", ans:"left",  hint:"⭕ 正しい（第44回午前71）！" },
+      { id:"osc04", cat:"装具",   text:"Oppenheimer型装具は手関節とMP関節の伸展を補助する。", ans:"left",  hint:"⭕ 橈骨神経麻痺に適応（第42回午前63）！" },
+      { id:"osc05", cat:"装具",   text:"フレクサーヒンジ・スプリントは手関節の『屈曲』機能を利用して把持する。", ans:"right", hint:"❌ 手関節『背屈』機能（テノデーシス）を利用！" },
+      { id:"osc06", cat:"装具",   text:"指用ナックルベンダーはPIP関節の屈曲を補助する。", ans:"left",  hint:"⭕ 伸展拘縮の予防に用いる（第52回・61回出題）！" },
+      { id:"osc07", cat:"熱傷",   text:"手背熱傷の急性期スプリントでは、第2〜5指MP関節を『屈曲50〜70°』にする。", ans:"left",  hint:"⭕ 内在筋プラス位（手関節背屈20〜30°・MP屈曲・IP伸展）！" },
+      { id:"osc08", cat:"熱傷",   text:"手背熱傷の急性期スプリントでは、PIP・DIP関節を屈曲位に保つ。", ans:"right", hint:"❌ PIP・DIP関節は『伸展位』に保つ！" },
+      { id:"osc09", cat:"熱傷",   text:"手背熱傷の急性期スプリントでは、母指を掌側外転位にする。", ans:"left",  hint:"⭕ 正しい（第52回午前34）！" },
+      { id:"osc10", cat:"型紙",   text:"背側型コックアップの型紙トレースは、紙の上に手掌を下にして置く。", ans:"left",  hint:"⭕ 手背を下にするのは誤り！尺骨茎状突起をマークする。" },
+      { id:"osc11", cat:"型紙",   text:"短対立スプリントでは、母指を指腹まで覆う。", ans:"right", hint:"❌ 母指は『IP皮線（指節間皮線）』まで覆い、指腹は出す！" },
+      { id:"osc12", cat:"骨折",   text:"Functional braceは上腕骨骨幹部骨折に最も適応となる。", ans:"left",  hint:"⭕ 肩・肘の拘縮を予防できる（第51回午後28）！" },
+      { id:"osc13", cat:"片麻痺", text:"片麻痺の手指屈曲拘縮で衛生困難な場合、パンケーキ型装具が適している。", ans:"left",  hint:"⭕ 手指を伸展位で保持しやすい（第58回午後11）！" },
+      { id:"osc14", cat:"脊損",   text:"頸髄損傷C5レベルでは、太柄のスプーンが適応となる。", ans:"right", hint:"❌ C5は手指把持不能のため不可（C4マウススティック・C7ホルダー付スプーン）！" },
+      { id:"osc15", cat:"脊損",   text:"頸髄損傷C7レベルでは、母指対立不能に対して短対立装具が適している。", ans:"left",  hint:"⭕ 第49回午後9で出題！" },
+      { id:"osc16", cat:"脳性麻痺",text:"反張膝を呈する痙直型脳性麻痺に、3点固定の短下肢装具が適応となる。", ans:"left",  hint:"⭕ 足継手を背屈調整して膝過伸展を制御（第48回午後11）！" }
+    ];
+
+    const ORTH_RULES = [
+      { t:"① 3大末梢神経麻痺の装具マトリクス", b:"<strong>正中神経</strong>＝低位：<strong>短対立装具</strong>／高位：<strong>長対立装具・RIC型</strong>。<br><strong>尺骨神経（鷲手）</strong>＝<strong>虫様筋カフ・ナックルベンダー</strong>。<br><strong>橈骨神経（下垂手）</strong>＝<strong>コックアップ・Thomas・Oppenheimer・逆ナックルベンダー</strong>。" },
+      { t:"② 頸髄損傷（C4〜C8）の装具・自助具マップ", b:"<strong>C4</strong>＝BFO・マウススティック ／ <strong>C5</strong>＝ラチェット ／ <strong>C6</strong>＝<strong>RIC/Rancho型把持装具（テノデーシス）</strong>・ナックルベンダー ／ <strong>C7</strong>＝<strong>短対立装具</strong>・ホルダー付スプーン。" },
+      { t:"③ 静的装具 vs 動的装具の切り分け", b:"<strong>静的</strong>＝長対立・短対立・コックアップ・パンケーキ型（安静・固定・良肢位保持）。<br><strong>動的</strong>＝RIC型把持装具・Thomas型・Oppenheimer型・ナックルベンダー（運動補助・矯正）。" },
+      { t:"④ 手背熱傷の急性期安全肢位（内在筋プラス位）", b:"<strong>手関節背屈20〜30°</strong> ＋ <strong>MP関節屈曲50〜70°</strong> ＋ <strong>PIP・DIP関節伸展位</strong> ＋ <strong>母指掌側外転（対立位）</strong>。" },
+      { t:"⑤ スプリント型紙トレース＆疾患別ピンポイント", b:"背側コックアップ＝<strong>手掌を下</strong>にして置き、<strong>尺骨茎状突起</strong>・前腕遠位1/3をマーク（幅2倍）。上腕骨骨幹部骨折＝<strong>Functional brace</strong>、片麻痺手指屈曲拘縮＝<strong>パンケーキ型</strong>、RA末期＝<strong>PEライト軟性</strong>。" }
+    ];
+
+    const ORTH_TABLE_HTML = `
+      <table class="cheat-table">
+        <thead><tr><th>疾患・障害</th><th>特徴・変形</th><th>適応装具（国試頻出）</th></tr></thead>
+        <tbody>
+          <tr><td class="cell-head">正中神経麻痺</td><td>猿手・母指対立不能（手根管等）</td><td>低位：<strong>短対立装具</strong> ／ 高位：<strong>長対立・RIC型</strong></td></tr>
+          <tr><td class="cell-head">尺骨神経麻痺</td><td>鷲手・環/小指MP過伸展（肘部管等）</td><td><strong>虫様筋カフ・ナックルベンダー</strong></td></tr>
+          <tr><td class="cell-head">橈骨神経麻痺</td><td>下垂手・手関節背屈不能</td><td><strong>コックアップ・Thomas・Oppenheimer・逆ナックル</strong></td></tr>
+          <tr><td class="cell-head">頸髄損傷 C6 / C7</td><td>C6＝テノデーシス可 ／ C7＝手指伸展可</td><td>C6：<strong>RIC/Rancho把持装具</strong> ／ C7：<strong>短対立</strong></td></tr>
+          <tr><td class="cell-head">手背熱傷（急性期）</td><td>手背の瘢痕拘縮予防</td><td><strong>安全肢位スプリント</strong>（背屈20-30°・MP屈曲50-70°・IP伸展）</td></tr>
+          <tr><td class="cell-head">骨折・片麻痺・RA</td><td>上腕骨幹部／手指屈曲拘縮／RA末期</td><td><strong>Functional brace</strong>／<strong>パンケーキ型</strong>／<strong>PEライト軟性</strong></td></tr>
+        </tbody>
+      </table>`;
+
+    const ORTH_TOPICS = [
+      { q:"正中神経麻痺・尺骨神経麻痺・橈骨神経麻痺の3つについて、それぞれ代表的な装具名を1〜2個ずつ30秒で挙げよう！", a:"<strong>正中</strong>＝短対立（低位）・長対立（高位）、<strong>尺骨</strong>＝虫様筋カフ・ナックルベンダー、<strong>橈骨</strong>＝コックアップ・Thomas・Oppenheimer・逆ナックルベンダーです。" },
+      { q:"手背の熱傷急性期でスプリントを『手関節背屈・MP屈曲・PIP/DIP伸展・母指掌側外転』にする理由（安全肢位）を説明しよう！", a: "MP関節の側副靱帯は屈曲位で緊張し、PIP関節の側副靱帯は伸展位で緊張するため、この肢位（内在筋プラス位）を保つことで靱帯の短縮・関節拘縮を最小限に防げます。" },
+      { q:"Cバー・虫様筋バー・手掌バー・ウェブスペーサの4つの部品の役割を、混同せずに1分で説明しよう！", a: "<strong>Cバー／ウェブスペーサ</strong>＝母指を掌側外転位に保持（内転拘縮予防）、<strong>虫様筋バー</strong>＝MP関節を屈曲位に保持、<strong>手掌バー</strong>＝手掌の横アーチを保持します。" }
+    ];
+
+    /* =========================================================================
+       3. 国家試験 過去問データ（全90問完全収録：切断・義肢57問＋装具33問）
+       形式: [番号, mod("pros"|"orth"), cat, meta, question, [c1..c5], [ans], point, img?]
+       ========================================================================= */
+    const K_RAW = [
+      [1,"pros","parts","第42回 午前 18","義手のパーツ（①～⑤）を下に示す。能動前腕義手を組み立てるときに必要でないのはどれか。",["①","②","③","④","⑤"],[4],"④は手動の単軸肘ヒンジ継手（または肘継手）であり、生体の肘機能が残存する標準的な能動前腕義手には不要。①ケーブル/ハウジング、②リテーナー/ベースプレート、③ハンガー、⑤能動フック。","Q01"],
+      [2,"pros","fit","第42回 午前 61","上腕切断者に対する義手の適合検査で適切なのはどれか。2つ選べ。",["20kgの下垂力に対してソケットが30mm滑った","コントロールシステム操作方式の効率は60%であった","義手装着時の肘継手の能動屈曲角度が120°であった","肘継手を屈曲するために必要な力は4.5kgであった","肘継手を屈曲するために必要な肩関節の屈曲は30°であった"],[2,5],"操作効率は50%以上、肩屈曲角は35〜45°以下が合格。20kg下垂力は10mm以内、肘能動屈曲は135°以上、所要力は5kg以内（本問正解は2・5）。"],
+      [3,"pros","parts","第42回 午前 62","前腕能動義手のパーツと役割との組合せで正しいのはどれか。2つ選べ。",["ソケット―切断部の長さを代償する","ケーブル―手先具に力を伝達する","三角筋パッド―ハウジングの角度を調節する","リテーナ―ハーネスの装着感を向上させる","手継手―手先具の開閉効率を向上させる"],[1,2],"ソケットは切断部の長さを代償し、ケーブルは手先具へ力を伝達する。ハウジング角度調節はリテーナー。"],
+      [4,"orth","part","第42回 午前 63","装具の説明で正しいのはどれか。",["Cバーは母指を内転位に保持する","指固定装具はMP関節を良肢位固定する","虫様筋バーはMP関節の屈伸を補助する","ナックルベンダーは手指のMP関節屈曲拘縮を改善する","オッペンハイマー型装具は手関節とMP関節の伸展を補助する"],[5],"オッペンハイマー型装具は橈骨神経麻痺に対し手関節とMP関節の伸展を補助する。Cバーは母指掌側外転位保持。"],
+      [5,"orth","sci","第43回 午前 10","32歳の女性。頸髄損傷（第6頸髄節まで機能残存）。手指に可動域制限がある。手関節背屈時の写真を下に示す。把持力を高めるために使用する装具として適切なのはどれか。",["コックアップスプリント","Thomas（トーマス）スプリント","Oppenheimer（オッペンハイマー）スプリント","ナックルベンダースプリント","短対立スプリント"],[4],"C6BレベルでMP関節の伸展拘縮を起こしやすく、把持力向上のためMP屈曲位を保持するナックルベンダーが適切。","Q05"],
+      [6,"pros","parts","第43回 午前 17","34歳の男性。パルプ工場で勤務中に機械に挟まれ前腕切断となった。断端は30%残存しているが、肘関節に屈曲制限がある。肘継手を下に示す。この患者に適切なのはどれか。",["①","②","③","④","⑤"],[3],"前腕極短断端で肘屈曲制限がある場合、断端の屈曲角を2倍にする『倍動肘ヒンジ継手（③）』を選択する。","Q06"],
+      [7,"orth","part","第43回 午前 22","30歳の男性。前腕背側から手指背側にかけてⅢ度の熱傷を受けた。急性期にスプリントで保つ肢位で適切なのはどれか。",["1","2","3","4","5"],[1],"熱傷急性期は拘縮予防のため安全肢位（内在筋プラス位：手関節背屈・MP屈曲・PIP/DIP伸展）を保持させる。","Q07"],
+      [8,"pros","care","第43回 午前 61","上腕義手使用者の訓練で適切でないのはどれか。",["肩甲帯の可動域訓練を行う","つまみ動作は硬い物から軟らかい物へと進める","肘ロックを解除して手先を開閉する練習を行う","応用訓練として革細工や折り紙などの両手動作を行う","切断肢が利き手の場合、非利き手での書字訓練を行う"],[3],"上腕義手では肘を『ロックした後』に手先具の開閉を行うため、肘ロックを解除したままでは手先具操作はできない。"],
+      [9,"pros","parts","第44回 午前 19","前腕義手の名称で正しいのはどれか。2つ選べ。",["①リテーナ","②ケーブルハウジング","③ワイヤー","④三頭筋カフ","⑤ベースプレート"],[1,4],"①リテーナー（とベースプレート）、④三頭筋カフ（上腕カフ）が正しい。②ケーブル、③ケーブルハウジング、⑤浮動アンカー。","Q09"],
+      [10,"orth","part","第44回 午前 20","スプリントの型紙で正しいのはどれか。",["長対立スプリント","コックアップスプリント","標準型夜間用スプリント","尺側偏位防止スプリント","エンゲン型把持スプリント"],[1],"1の長対立スプリント（手関節を固定し母指を対立位保持）の型紙が正しい。","Q10"],
+      [11,"pros","fit","第44回 午前 59","上腕義手の適合検査で正しいのはどれか。",["口元でのフックの最大開きの効率は30%である","コントロールケーブルシステムの操作効率は30%である","肘90°屈曲位でのフックの最大開きの効率は70%である","肘継手を最大屈曲させるために肩関節の屈曲が35°必要である","義手装着時に20kgで下垂負荷したときのソケットのずれが20mmである"],[4],"肘最大屈曲時の肩屈曲角は35〜45°以下。口元50%以上、操作効率50%以上、肘90°開き100%、20kgずれ10mm以内。"],
+      [12,"pros","care","第44回 午前 60","前腕切断術後の弾力包帯装着について適切なのはどれか。2つ選べ。",["幻肢予防の効果がある","遠位から近位に向けて巻く","1日のうち4、5回巻き直す","上肢では15cm幅の包帯を使用する","断端周径が2、3日安定したらはずす"],[2,3],"遠位から近位へ先端ほど強く巻き、1日4〜5回巻き直す。上肢は10cm幅（大腿15cm）。幻肢予防効果はない。"],
+      [13,"orth","part","第44回 午前 71","上肢装具の部品が保持する肢位で正しいのはどれか。",["Cバー―示指MP関節伸展位","対立バー ― 母指MP関節屈曲位","手掌バー ―母指内転","虫様筋バー ― 環・小指MP関節屈曲位","アウトリガー ―母指・小指対立位"],[4],"虫様筋バーは環・小指のMP関節を屈曲位に保持する。Cバー＝母指掌側外転、手掌バー＝横アーチ保持。"],
+      [14,"pros","fit","第45回 午前 5","上腕義手の適合検査の結果、肘90°屈曲位で手先具を完全に開くことができなかった。対応として適切なのはどれか。",["①の黒塗り部分を短縮","②の黒塗り部分を削除","③を矢印の方向へ移動","④を矢印の方向へ移動","⑤の黒塗り部分を延長"],[1],"①（ケーブルハウジング/ケーブル）を短縮することでケーブルの緩みをなくし、手先具を完全に開けるようにする。","Q14"],
+      [15,"pros","parts","第45回 午前 28","肘継手と適応との組合せで正しいのはどれか。2つ選べ。",["能動単軸肘ブロック継手―両側前腕切断用","単軸肘ブロック継手―上腕切断装飾用","単軸肘ヒンジ継手―前腕中短断端用","倍動肘ヒンジ継手―上腕標準断端用","たわみ肘継手―前腕極短断端用"],[2,3],"単軸肘ブロック継手は上腕切断用、単軸肘ヒンジ継手は前腕中短断端用。倍動＝前腕極短断端、たわみ＝前腕長〜中断端。"],
+      [16,"orth","sci","第45回 午後 12","頸髄損傷の残存機能レベルと用いられる装具で適切なのはどれか。",["C4","C5","C6","C7","C8"],[4],"C7レベルでは手指伸展が可能だが母指対立不能・MP拘縮傾向があるためナックルベンダー（4）が適切。","Q16"],
+      [17,"pros","care","第45回 午後 29","右利きの右上腕切断者への義手の導入方法で適切なのはどれか。",["義手操作で書字の練習を行う","断端の周径が安定してから行う","手先具の開閉は肘最大屈曲位で行う","肘ロックの訓練は肩関節屈曲90°で行う","手先具の把持訓練の対象物は硬いものから行う"],[5],"把持訓練は力加減しやすい硬い物から始める。書字は利き手交換、手先具開閉は肘90°屈曲位で行う。"],
+      [18,"orth","nerve","第45回 午後 30","装具と障害されている神経との組合せで正しいのはどれか。2つ選べ。",["短対立装具―正中神経麻痺","長対立装具―橈骨神経麻痺","虫様筋カフ―尺骨神経麻痺","Thomasスプリント―正中神経麻痺","Oppenheimerスプリント―尺骨神経麻痺"],[1,3],"短対立・長対立＝正中神経麻痺、虫様筋カフ＝尺骨神経麻痺、Thomas・Oppenheimer＝橈骨神経麻痺。"],
+      [19,"orth","sci","第45回 午後 34","脊髄損傷残存機能レベルと装具・自助具との組合せで正しいのはどれか。2つ選べ。ただし、残存機能レベルから下位は完全麻痺とする。",["C4―マウススティック","C5―太柄のスプーン","C7―ホルダー付きスプーン","L4―長下肢装具","S1―短下肢装具"],[1,3],"C4＝マウススティック、C7＝ホルダー付きスプーンが正しい。L4＝短下肢装具、S1＝靴型装具。"],
+      [20,"orth","nerve","第46回 午前 7","56歳の男性。大工で上肢をよく使用する。3年前から左手の感覚障害と筋力低下とを自覚していた。左手の写真を示す。必要な装具はどれか。",["短対立装具","虫様筋カフ","肘関節装具","フィラデルフィアカラー","コックアップ・スプリント"],[2],"写真は尺骨神経麻痺の『鷲手変形』であり、MP過伸展を防ぐ虫様筋カフが適応となる。","Q20"],
+      [21,"pros","phan","第46回 午前 26","切断の幻肢・幻肢痛について正しいのはどれか。2つ選べ。",["小児切断では幻肢痛が強い","出現した幻肢は消失しない","幻肢は近位部よりも遠位部を明確に感じる","幻肢痛は精神的ストレスによって影響される","ミラーセラピーは幻肢痛の軽減に効果がない"],[3,4],"幻肢は遠位部ほど明確に感じ、幻肢痛はストレスに影響される。8歳以降に出現し、ミラーセラピーが有効。"],
+      [22,"orth","part","第46回 午後 5","対立副子の型で正しいのはどれか。2つ選べ。",["1","2","3","4","5"],[2,3],"2は標準型背側短対立スプリント、3は長対立スプリント。1＝尺側偏位防止、5＝コックアップ。","Q22"],
+      [23,"pros","parts","第46回 午後 6","24歳の男性。農機具に巻き込まれて右上腕を切断した。断端長は標準断端である。図のような上腕義手を製作することとした。パーツの名称で正しいのはどれか。2つ選べ。",["胸郭バンド","腋窩ループ","リテーナー","ベースプレート","ケーブルハウジング"],[4,5],"4ベースプレート、5ケーブルハウジングが正しい。1腋窩ループ、2ケーブル、3リフトレバー。","Q23"],
+      [24,"pros","fit","第46回 午後 7","24歳の男性。農機具に巻き込まれて右上腕を切断した。断端長は標準断端である。図のような上腕義手を製作することとした。この義手の適合検査結果で適合と判断されるのはどれか。",["肘90°屈曲位のコントロールケーブルシステムの効率判定が85%","引っ張り荷重に対する安定性の判定でずれが20㎜","義手装着下垂時の長さが残存肢の環指と同じ長さ","義手装着時の能動的肘屈曲が100°","口元での手先具の操作判定が35%"],[1],"操作効率は50%以上なので85%は適合。ずれ10mm以内、長さは母指先端、肘能動屈曲135°以上、口元50%以上。","Q24"],
+      [25,"pros","parts","第47回 午前 7","37歳の男性。事故による両前腕切断。現在仮義手で能動フックを使用しているが、ズボンや上着のジッパーの開閉、食事やトイレの後始末に不便を感じている。手継手を示す。この患者に適しているのはどれか。",["①","②","③","④","⑤"],[3],"正中動作（ジッパー・トイレ等）には手先具を屈曲位に固定できる『屈曲用手継手（③）』が適している。","Q25"],
+      [26,"orth","nerve","第47回 午前 11","55歳の女性。末梢神経障害。短母指外転筋、母指対立筋、虫様筋（第1・第2）がMMT1～2であった。この患者に用いるスプリントとして適しているのはどれか。",["1","2","3","4","5"],[4],"正中神経低位麻痺の所見であり、母指対立を保持する短対立スプリント（4）が適切。","Q26"],
+      [27,"pros","fit","第47回 午前 34","上腕義手（手先具は能動開き式）の適合判定の際、肘90度屈曲位で手先具が完全には開かなかった。原因として考えられるのはどれか。2つ選べ。",["ケーブルハウジングが長過ぎる","ソケットが断端と適合していない","前腕支持部のトリミングが不良である","残存肢の肩甲帯の筋力が低下している","切断肢肩関節の回旋可動域に制限を認める"],[1,4],"肘90°で手先具が開かない2大原因＝『ケーブルハウジングが長すぎる』『残存肢の肩甲帯筋力低下』。"],
+      [28,"pros","care","第47回 午後 7","上腕切断者に対する義手操作の指導の様子を図に示す。操作内容として正しいのはどれか。",["肘継手の屈曲－伸展動作","肘継手のロックの操作","手先具の交換操作","手先具の回旋操作","手先具の開閉動作"],[2],"肩関節伸展（＋下制・外転）により肘ロックケーブルを引く『肘継手のロック操作』の指導。","Q28"],
+      [29,"orth","part","第47回 午後 12","図に示す斜線の部位にⅡ度深達性熱傷がある。急性期に安静を保つためのスプリント肢位で正しいのはどれか。",["1","2","3","4","5"],[3],"手背熱傷の急性期は安全肢位（手関節背屈・MP屈曲・PIP/DIP伸展位）を保持する。","Q29"],
+      [30,"pros","care","第48回 午前 31","能動義手の手先具操作で電動義手より困難なのはどれか。",["茶碗を持つ","自動車を運転する","爪切りで残存指の爪を切る","義手と残存肢で靴ひもを結ぶ","ズボンのポケットから硬貨を取り出す"],[3],"爪切りには一定の強い把持力が必要なため、強い把持力を発揮できる電動（筋電）義手より能動義手の方が困難。"],
+      [31,"pros","parts","第48回 午後 6","50歳の女性。右上腕短断端切断。受傷後3か月経過。図のような上腕義手を製作した。パーツの名称で正しいのはどれか。",["1ミュンスター型ソケット","2単軸肘ブロック継手","3肘コントロールケーブル","4ターミナル(回り端子)","5能動ハンド"],[4],"4のターミナル（回り端子）が正しい。1標準断端ソケット、3ケーブルハウジング、5能動フック。","Q31"],
+      [32,"pros","fit","第48回 午後 7","50歳の女性。右上腕短断端切断。受傷後3か月経過。図のような上腕義手を製作した。義手操作練習時、肘90°屈曲位で手先具を完全に開くことができなかった。対応で正しいのはどれか。",["肘継手を交換する","9字ハーネスに変える","手先具の力源ゴムを増やす","ケーブルハウジングを短くする","リフトレバーの位置を遠位にする"],[4],"ケーブルハウジングを短くすることでケーブルの緩みを解消し、手先具が完全に開くようになる。","Q32"],
+      [33,"orth","nerve","第48回 午後 8","56歳の男性。大工で上肢をよく使用する。3年前から左手の感覚障害と筋力低下を自覚していた。左手の写真を示す。図に示す装具で、この患者に必要なのはどれか。",["1","2","3","4","5"],[2],"尺骨神経低位麻痺（鷲手変形）に対し、MP過伸展を防ぐ虫様筋カフ（2）が必要。","Q33"],
+      [34,"orth","sci","第48回 午後 11","3歳の女児。痙直型脳性麻痺。立位姿勢を図に示す。この児に適応となる装具はどれか。",["1","2","3","4","5"],[2],"反張膝を呈しており、3点固定と足継手背屈調整により膝過伸展を制動する短下肢装具（2）が適応。","Q34"],
+      [35,"pros","fit","第49回 午前 7","42歳の女性。右利き。生来健康。悪性黒色腫による左上腕切断。標準断端。今後化学療法が施行される予定である。この患者に対する上腕義手として適切なのはどれか。",["ソケットは差し込み式","コントロールケーブルは単式","肘完全屈曲に要する肩屈曲角は50°","口元での手先具は40%開大","操作効率は40%"],[1],"上腕標準断端のソケットは全面接触型の差し込み式。ケーブルは複式、肩屈曲45°以下、口元50%以上、効率50%以上。"],
+      [36,"pros","parts","第49回 午前 34","切断と義肢のソケットの組合せで誤っているのはどれか。",["上腕切断―オープンショルダー式","前腕切断―ミュンスター式","下腿切断―PTB式","Syme切断―KBM式","股関節離断―カナダ式"],[4],"Syme切断には内側有窓式などのSyme義足を処方する。KBM式は下腿切断用ソケット。"],
+      [37,"orth","sci","第49回 午後 9","脊髄完全損傷患者(Zancolliの四肢麻痺上肢機能分類C7B)に適した装具はどれか。",["1","2","3","4","5"],[5],"C7レベルは母指対立が困難なため短対立装具（5）が適している。RIC型はC6、コックアップ等は橈骨神経麻痺。","Q37"],
+      [38,"pros","parts","第49回 午後 32","前腕能動義手のパーツと役割の組合せで正しいのはどれか。2つ選べ。",["三角筋パッド―ハウジングの角度を調節する","リテーナ―ハーネスの装着感を向上させる","ケーブル―手先具に力を伝達する","ソケット―切断部の長さを代償する","手継手―手先具の開閉効率を向上させる"],[3,4],"ケーブル＝手先具に力を伝達、ソケット＝切断部の長さを代償。"],
+      [39,"orth","nerve","第50回 午前 8","図に示すスプリントが適応となる疾患はどれか。",["頸肩腕症候群","肘部管症候群","回外筋症候群","手根管症候群","円回内筋症候群"],[2],"図は虫様筋カフであり、尺骨神経麻痺を生じる『肘部管症候群』に適応となる。","Q39"],
+      [40,"orth","sci","第50回 午前 10","装具の適応で正しいのはどれか。2つ選べ。",["橈骨神経麻痺","尺骨神経麻痺","脊髄損傷（第7頸髄節まで機能残存）","上腕骨顆上骨折","腱板断裂術後"],[1,5],"1手背屈装具＝橈骨神経麻痺、5肩外転装具＝腱板断裂術後が正しい。2長対立(正中)、3把持装具(C6)、4Functional brace(上腕骨骨幹部)。","Q40"],
+      [41,"orth","nerve","第50回 午前 12","84歳の女性。数年前から徐々に左手の示指と中指にしびれが生じ、母指の指尖つまみができなくなった。左手の写真を示す。この患者が使用する装具で正しいのはどれか。",["虫様筋カフ","対立スプリント","両側支柱付肘装具","逆ナックルベンダー","コックアップスプリント"],[2],"示指・中指のしびれと母指球萎縮・対立不能から正中神経麻痺であり、対立スプリントが適切。","Q41"],
+      [42,"pros","care","第50回 午前 13","62歳の男性。閉塞性動脈硬化症。著しい感染を伴った下肢壊疽に対して大腿切断術が施行され短断端となった。糖尿病性末梢神経障害を合併している。この患者の術直後の断端管理で適切なのはどれか。2つ選べ。",["断端の色調を観察する","断端の自動運動を行う","切断部の温熱療法を行う","ギプスソケットを装着する","切断側股関節を外転位に保持する"],[1,2],"術直後は色調（循環）観察と早期自動運動が適切。感覚障害に温熱療法は禁忌、感染創にギプス不適、外転位は拘縮を助長。"],
+      [43,"pros","fit","第50回 午前 31","上腕義手装着時の適合判定において肩関節の可動域で正しいのはどれか。",["外転60°以上","内転20°以上","屈曲90°以上","伸展15°以上","外旋30°以上"],[3],"上腕義手適合判定の肩ROM基準：屈曲90°以上・外転90°以上・伸展30°以上・回旋45°以上。"],
+      [44,"pros","fit","第50回 午後 8","32歳の女性。交通事故による左上腕切断（上腕長30%残存）。上腕能動義手の適合検査で、肘継手を屈曲させたときに手先具が口元に届かなかった。考えられる原因はどれか。2つ選べ。",["左肩屈曲の可動域低下","左肩伸展の筋力低下","左肩甲骨下制の筋力低下","右肩甲骨外転の筋力低下","右肩甲帯挙上の可動域低下"],[1,4],"肘継手屈曲・手先具操作の力源である切断側（左）肩屈曲ROM低下と、残存側（右）肩甲骨外転筋力低下が原因となる。"],
+      [45,"pros","parts","第50回 午後 9","32歳の女性。交通事故による左上腕切断（上腕長30%残存）。上腕能動義手の適合検査で、肘継手を屈曲させたときに手先具が口元に届かなかった。この患者の肘継手として適切なのはどれか。",["1","2","3","4","5"],[5],"上腕短断端でケーブルのたるみを防ぎ効率よく肘を屈曲させる『肘プーリーユニット付（5）』が適切。","Q45"],
+      [46,"pros","care","第51回 午前 5","30歳の女性。左上腕切断（短断端）。図のような能動義手を選択した。この義手を使用して可能な動作はどれか。",["ドアノブを回す","綿棒で耳かきをする","30kgの米袋を持ち上げる","エプロンの腰ひもを後ろで結ぶ","包丁操作のときに野菜を押さえる"],[5],"能動フックは固定・押さえが得意であり、包丁操作時の野菜押さえが可能。23kg超の重量物や背後の紐結び・耳かきは困難。","Q46"],
+      [47,"orth","sci","第51回 午後 28","Functional braceが最も適応となる骨折はどれか。",["橈骨遠位端骨折","橈骨頭骨折","肘頭骨折","上腕骨顆上骨折","上腕骨骨幹部骨折"],[5],"Functional braceは肩・肘の拘縮を防ぎつつ骨癒合を図る『上腕骨骨幹部骨折』に適応となる。"],
+      [48,"pros","care","第51回 午後 33","切断肢における断端管理で弾力包帯法がギプスソケット法に比べて優れている点はどれか。",["義肢の装着が早い","断端の成熟が早い","創部の観察が容易","断端の浮腫が少ない","断端の疼痛が少ない"],[3],"弾力包帯法は巻き直しができるため創部の観察が容易。成熟・浮腫予防・装着の早さはギプスソケット法が優れる。"],
+      [49,"pros","parts","第52回 午前 5","30歳の男性。左上腕切断短断端。右利き。肘継手の屈曲および手先の開閉コントロールを行い、「釘打ちがしたい」との希望があり、上腕義手を作製することになった。選択する義手のパーツとして適切なのはどれか。",["オープンショルダーソケット","リュックサックハーネス","単式コントロールケーブルシステム","能動肘ブロック継手","能動ハンド"],[4],"上腕切断には能動肘ブロック継手＋複式ケーブル＋能動フック（耐久性高）を選択する。"],
+      [50,"orth","part","第52回 午前 34","手背の深達性Ⅱ度熱傷に対する急性期のスプリンティング肢位で正しいのはどれか。",["母指掌側外転","母指MP関節伸展","第2～5指MP関節伸展","第2～5指PIP関節屈曲","第2～5指DIP関節屈曲"],[1],"安全肢位（内在筋プラス位）：母指掌側外転（対立）、第2〜5指MP屈曲50〜70°、PIP・DIP伸展。"],
+      [51,"pros","care","第52回 午後 5","25歳の男性。右前腕切断。筋電義手の作製にあたり、ハンドを開くために長短橈側手根伸筋の筋電位を検出した。近位から見た右前腕横断面の模式図を示す。ハンドを閉じるために検出する筋はどれか。",["1","2","3","4","5"],[5],"ハンドを閉じる信号源は手掌側の残存手根屈筋群であり、選択肢中の『尺側手根屈筋（5）』が正解。","Q51"],
+      [52,"pros","parts","第52回 午後 26","上肢切断はどれか。",["Boyd切断","Syme切断","Pirogoff切断","Chopart切断","フォークォーター切断"],[5],"フォークォーター切断は肩甲胸郭間の上肢切断。Boyd・Syme・Pirogoff・Chopartはすべて足部の下肢切断。"],
+      [53,"orth","part","第52回 午後 36","上肢装具と目的について正しいのはどれか。",["ウェブスペーサ―母指外転筋短縮予防","Thomasスプリント―手関節中間位固定","指用ナックルベンダー―PIP関節屈曲補助","肘屈曲型アームスリング―肩関節外転位保持","フレクサーヒンジ・スプリント―手関節屈曲機能を利用した把持動作"],[3],"指用ナックルベンダーはPIP関節の屈曲を補助する。フレクサーヒンジは手関節『背屈』を利用、ウェブスペーサは母指内転拘縮予防。"],
+      [54,"pros","care","第53回 午後 33","片側前腕能動義手の患者(能動フック使用)が両手動作を行う。日常活動における義手での操作と健手での操作の組合せ（活動―義手―健手）で適切なのはどれか。",["毛糸針に毛糸を通す―毛糸―毛糸針","茶碗のご飯をスプーンで食べる―スプーン―茶碗","歯ブラシに歯磨き粉をつける―歯ブラシ―歯磨き粉","ハンカチにアイロンをかける―アイロン―ハンカチ","ハンマーで釘を打つ―ハンマー―釘"],[3],"義手＝固定（歯ブラシ・毛糸針・茶碗・ハンカチ・釘）、健手＝巧緻操作（歯磨き粉・毛糸・スプーン・アイロン・ハンマー）。"],
+      [55,"orth","part","第53回 午後 34","背側型コックアップ・スプリントの製作において、トレースし、型紙を作る方法として正しいのはどれか。",["紙の上に手背側を接地してトレースする。","尺骨茎状突起の位置をマーキングする。","全指の指尖をトレースする。","前腕遠位1/4の位置をマーキングする。","前腕部は前腕幅と同じ幅で型紙を取る。"],[2],"手掌を下にして置き、近位/遠位手掌皮線・橈骨/尺骨茎状突起・前腕遠位1/3をマーキングし、前腕幅は2倍程度で取る。"],
+      [56,"orth","nerve","第54回 午前 8","55歳の男性。倒れてきた本棚により右肘上部を圧迫され正中神経麻痺を生じた。約1か月経過したが、右上肢の運動障害と感覚障害を認めていることから装具療法を行うことになった。使用する装具で正しいのはどれか。",["長対立装具","IP伸展補助装具","ナックルベンダー","Thomas型懸垂装具","コックアップ・スプリント"],[1],"肘上部の圧迫による正中神経高位麻痺であり、手関節固定と母指対立位保持を行う『長対立装具』が適切。"],
+      [57,"pros","care","第54回 午前 33","筋電義手で正しいのはどれか。",["小児には使用しない。","作業用ハンドはない。","能動義手に比べ把持力が強い。","前腕義手にはハーネスが必要である。","前腕義手より上腕義手の症例が多い。"],[3],"筋電義手は能動義手に比べ把持力が強い。小児用・作業用もあり、前腕はハーネス不要、前腕症例が多い。"],
+      [58,"pros","parts","第54回 午後 6","30歳の女性。断端長25%残存の左前腕切断。肘関節が屈曲30°に制限されている。屈曲運動を補い、腹部前面での両手動作を可能にするため能動義手を作製する。ソケットと肘継手の組合せで正しいのはどれか。",["差し込み式前腕ソケット － 倍動肘ヒンジ継手","前腕用スプリットソケット － 倍動肘ヒンジ継手","ノースウエスタン式前腕ソケット － 能動単軸肘ヒンジ継手","ミュンスター式前腕ソケット － 軟性たわみ式継手","ミュンスター式前腕ソケット － 能動単軸肘ブロック継手"],[2],"前腕極短断端（25%）＋肘屈曲制限には『前腕用スプリットソケット＋倍動肘ヒンジ継手』が鉄板！"],
+      [59,"pros","fit","第55回 午前 4","上腕切断の適応義手を検討するための切断レベルを算出する式において、Aにあてはまるのはどれか。断端長／A ×100 = 上腕切断(%)",["①","②","③","④","⑤"],[2],"上腕長（A）は肩峰突起から上腕骨外側上顆までの長さ（②）を基準とする。","Q59"],
+      [60,"orth","sci","第55回 午後 8","58歳の女性。関節リウマチ。SteinbrockerのステージⅣ、クラス3。左手の写真を示す。使用する装具で正しいのはどれか。",["ナックルベンダー","Oppenheimer型装具","IP関節伸展補助指装具","タウメル継手式手関節装具","PEライト製手関節軟性装具"],[5],"RAステージⅣ（末期）の手関節保護と動きを妨げない目的で『PEライト製手関節軟性装具』が適切。","Q60"],
+      [61,"pros","fit","第55回 午後 9","30歳の女性。上腕切断標準断端。上腕義手は差し込み式ソケット、8字ハーネス、複式コントロールケーブルシステム、随意開き式能動フックで構成されている。適合判定の際、肘90°屈曲位で手先具が完全には開かなかった。原因として考えられるのはどれか。",["フックのゴムが弱い。","ケーブルハウジングが短かすぎる。","残存肢の肩甲帯の筋力が低下している。","前腕支持部のトリミングが不良である。","切断肢の肩関節の回旋可動域に制限がある。"],[3],"残存肢の肩甲帯の筋力低下が原因。フックのゴムが強い・ハウジングが長すぎるときに開かなくなる。"],
+      [62,"orth","part","第56回 午前 28","手関節を保持する装具の中で静的装具はどれか。2つ選べ。",["長対立装具","RIC型把持装具","カックアップ装具","Thomas 型懸垂装具","Oppenheimer 型装具"],[1,3],"長対立装具とカックアップ装具が静的装具。RIC型・Thomas型・Oppenheimer型は動的装具。"],
+      [63,"pros","parts","第56回 午後 5","32歳の男性。左利き。交通事故により右上腕切断となった。断端長は10.0cmで、残存肢の上腕長は25.0cmであった。能動義手製作のために選択する肘継手として最も適切なのはどれか。",["軟性たわみ式継手","倍動肘ヒンジ継手","能動単軸肘ヒンジ継手","遊動単軸肘ヒンジ継手","能動単軸肘ブロック継手"],[5],"10/25×100＝40%（上腕短断端）。上腕標準断端より高位の切断には『能動単軸肘ブロック継手』を用いる。"],
+      [64,"pros","phan","第56回 午後 38","小児の四肢切断について正しいのはどれか。",["後天性四肢切断は女児に多い。","義手の装着開始時期は4歳ころが適切である。","下腿切断では成長に伴い外反膝変形を生じやすい。","悪性骨腫瘍が原因で切断になる頻度は増加傾向にある。","後天性の切断における幻肢の出現頻度は成人より低い。"],[5],"小児はボディイメージ確立前・途中のため幻肢出現頻度は成人より低い。男児に多く、下腿切断は内反膝変形に注意。"],
+      [65,"orth","nerve","第57回 午前 3","50歳の女性。末梢神経麻痺により、円回内筋、長掌筋、橈側手根屈筋、浅指屈筋、深指屈筋(示指・中指)、長母指屈筋、方形回内筋、短母指外転筋、短母指屈筋(浅頭)、母指対立筋、第1・2虫様筋が麻痺している。適応する装具で正しいのはどれか。2つ選べ。",["短対立装具(Bennett型)","長対立装具(Rancho型)","手関節駆動型把持装具(RIC型)","Thomas型装具","ナックルベンダー"],[2,3],"正中神経高位麻痺の所見であり、手関節制御も含めた長対立装具（Rancho型）とRIC型把持装具が適応。"],
+      [66,"orth","part","第57回 午前 38","手背の熱傷に対する急性期のスプリントの関節角度で正しいのはどれか。",["手関節屈曲30度","MP関節屈曲50度","PIP関節屈曲60度","DIP関節屈曲30度","母指橈側外転60度"],[2],"手背熱傷急性期：手関節伸展20〜30°、MP関節屈曲50〜70°、PIP・DIP伸展位、母指掌側外転（対立位）。"],
+      [67,"pros","care","第57回 午後 6","30歳の男性。右前腕部の悪性腫瘍に対し前腕切断術が施行された。断端の長さは標準断端であった。創治癒後、義手を製作することになった。義手装着訓練において正しいのはどれか。",["屈曲手継手を選択する。","義手訓練は幻肢の軽減に有効である。","義手の手部先端は健側の中指先端と合わせる。","術後の断端管理として、弾性包帯を中枢部から末梢部に向けて巻く。","装着しての手先具単体の最大開き幅が50%以上であるかを判定する。"],[2],"義手装着訓練は幻肢の軽減に有効。先端は健側『母指』先端と合わせ、包帯は末梢→中枢、手先具単体開きは70%以上。"],
+      [68,"pros","fit","第57回 午後 30","上腕能動義手の適合検査項目とその不適合の原因との組合せで正しいのはどれか。",["義手装着時の肩関節可動域 － 肘プーリーユニット取り付け位置の不良","前腕部(肘継手)の屈曲可動域 － ソケットのトリミング不良","肘の最大屈曲に要する肩関節の屈曲角度 － ケーブルの長さの不良","回旋力に対する安定性 － ハーネスの調整不良","引っ張り荷重(下垂力)に対する安定性 － リテーナーの位置不良"],[3],"肘最大屈曲に要する肩屈曲角度の不適合原因はケーブル長さ不良やハーネス調整不良。"],
+      [69,"pros","parts","第57回 午後 32","切断部位と義手の組合せで正しいのはどれか。",["上腕骨頸部切断 － 上腕義手","上腕骨70%残存での切断 － 肘義手","橈尺骨35%残存での切断 － 前腕義手","手関節離断 － 手部義手","手根骨レベルの離断 － 指義手"],[3],"橈尺骨35%残存は前腕義手。上腕骨頸部＝肩義手、上腕骨70%＝上腕義手、手関節離断＝手義手、手根骨レベル＝手部義手。"],
+      [70,"orth","sci","第58回 午後 11","28歳の女性。5年前の外傷性脳損傷による右片麻痺。Brunnstrom法ステージ上肢Ⅲ、手指Ⅲ。最近、右手指の屈曲拘縮が悪化し、手指衛生が困難となった。最も適切な装具はどれか。",["BFO","RICスプリント","ナックルベンダー","パンケーキ型装具","コックアップ・スプリント"],[4],"手指の屈曲拘縮に対し伸展位で良肢位保持し衛生を保ちやすい『パンケーキ型装具』が最も適切。"],
+      [71,"orth","part","第58回 午後 12","スプリントの型紙で正しいのはどれか。",["長対立スプリント","コックアップ・スプリント","標準型夜間用スプリント","尺側偏位防止スプリント","エンゲン型把持スプリント"],[1],"1が長対立スプリントの型紙。3コックアップ、4標準型夜間、5尺側偏位防止。","Q71"],
+      [72,"pros","care","第58回 午後 25","筋電義手で正しいのはどれか。",["6歳児以上が適応である。","前腕義手はハーネスを用いる。","感覚フィードバック機能がある。","五指駆動型の筋電ハンドはない。","1つの電極でも開閉制御はできる。"],[5],"マイコン制御により1つの電極（1ch）でも開閉制御が可能。乳幼児から適応、前腕ハーネス不要、感覚FBなし。"],
+      [73,"pros","care","第58回 午後 37","上腕切断の術後管理で正しいのはどれか。",["肩関節は外転位に保つ。","創がある場合は創傷治癒を優先する。","早期の義手装着は幻肢痛を悪化させる。","リジッドドレッシング<rigid dressing>法は創の観察が可能である。","ソフトドレッシング<soft dressing>法の弾性包帯は先端ほど緩く巻く。"],[2],"感染防止のため創がある場合は創傷治癒を優先する。弾性包帯は先端ほど強く巻く。"],
+      [74,"pros","fit","第59回 午前 5","55歳の男性。右利き。交通事故により右上腕切断(断端長22cm、90%残存)となった。既往歴として左片麻痺があった。MMTで肩甲骨外転は右5・左3。肩関節可動域は、屈曲が右160度・左140度、内旋が右45度・左50度であった。義手適合判定を行ったところ、肘90度屈曲位で手先具が完全には開かなかった。最も考えられる原因はどれか。",["ケーブルが短すぎる。","左側の肩甲帯の筋力が低下している。","前腕支持部のトリミングが不良である。","ソケットがオープンショルダー式である。","右側の肩関節の内旋可動域に制限がある。"],[2],"残存側（左）の肩甲骨外転MMTが3と低下しているため、ケーブルを引く力が不足し手先具が開かない。"],
+      [75,"orth","sci","第59回 午前 9","55歳の女性。右利き。脳梗塞による左片麻痺。発症15日目のBrunnstrom法ステージは上肢Ⅲ、手指Ⅲ、下肢Ⅲ。歩行中、左膝折れや反張膝はないが軽度の内反尖足を認める。感覚障害および高次脳機能障害を認めない。早期に移動能力を獲得するために最も適切な装具はどれか。",["靴型装具","硬性膝装具","短下肢装具","長下肢装具","骨盤帯付長下肢装具"],[3],"膝折れ・反張膝がなく軽度の内反尖足のみのため、3点固定で足関節を矯正する『短下肢装具』が最適。"],
+      [76,"orth","nerve","第59回 午後 4","55歳の女性。趣味のガーデニングで手根管症候群となり正中神経低位麻痺を呈した。この患者のスプリント製作で最も適切なのはどれか。",["母指は指腹まで覆う。","手背部で中手骨頭部を圧迫する。","母指を示指と対立位に保持する。","近位端は前腕近位2/3の位置とする。","遠位端はⅡ～Ⅴ指のMP関節の掌側部を覆う。"],[3],"正中神経低位麻痺には短対立装具を処方し、母指を示指と対立位に保持する。母指はIP皮線まで、手背部にはかからない。"],
+      [77,"pros","fit","第59回 午後 31","上腕能動義手の適合判定で、肘離断患者の場合に実施しない検査はどれか。",["回旋力に対する安定性","ソケットの適合チェック","引っ張り荷重に対する安定性","ケーブルシステムの効率チェック","肘の最大屈曲に要する肩関節の屈曲角度"],[1],"肘離断では上腕骨顆の形状によりソケットの回旋安定性が自然に保たれるため、回旋力安定性検査は実施しない。"],
+      [78,"orth","nerve","第60回 午前 4","54歳の女性。手内筋が萎縮し、環指と小指はMP関節が過伸展し、PIP関節・DIP関節が屈曲している。また、環指と小指のしびれの訴えがある。薬物療法と装具療法が開始された。この患者が使用する装具で適切なのはどれか。",["短対立装具","ナックルベンダー","バデイスプリント","逆ナックルベンダー","コックアップ・スプリント"],[2],"尺骨神経麻痺（鷲手変形）に対し、3点固定の原理でMP関節を屈曲保持する『ナックルベンダー』が適切。"],
+      [79,"pros","parts","第60回 午前 33","前腕能動義手を図に示す。名称で正しいのはどれか。",["ハンガー","クロス・バー","ベース・プレート","ハーネス","リテーナー"],[3],"矢印3はベース・プレート。1ハーネス、2リテーナー、4ケーブルハウジング、5クロスバー。","Q79"],
+      [80,"pros","phan","第60回 午後 4","21歳の女性。先天性の右上肢欠損。上肢の写真を示す。起こり得る2次性の障害で最もみられるのはどれか。",["幻肢痛","神経腫","側弯症","断端浮腫","骨断端の過成長"],[3],"先天性一側上肢欠損では成長に伴う左右バランスの偏りから『側弯症』が最もみられやすい。幻肢痛は生じない。","Q80"],
+      [81,"pros","fit","第61回 午前 7","30歳の女性。右上腕切断標準断端。上腕義手は差し込み式ソケット、8字ハーネス、複式コントロールケーブルシステム、随意開き式能動フックで構成されている。適合判定の際、肘90度屈曲位で手先具が完全には開かなかった。原因で最も考えられるのはどれか。",["フックのゴムが弱い。","ケーブルハウジングが短すぎる。","残存肢の肩甲帯の筋力が低下している。","前腕支持部のトリミングが不良である。","切断肢の肩関節の回旋可動域に制限がある。"],[3],"残存肢の肩甲帯の筋力低下が最も考えられる原因（第55回午後9と同系統の超頻出問題）。"],
+      [82,"orth","part","第61回 午前 36","上肢装具と目的の組合せで正しいのはどれか。",["ウェブスペーサ － 母指外転筋短縮予防","Thomasスプリント － 手関節中間位固定","指用ナックルベンダー － PIP関節屈曲補助","肘屈曲型アームスリング － 肩関節外転位保持","フレクサーヒンジ・スプリント － 手関節屈曲機能を利用した把持動作"],[3],"指用ナックルベンダーはPIP関節屈曲補助（伸展拘縮予防）。ウェブスペーサ＝母指内転拘縮予防、フレクサーヒンジ＝手関節背屈利用。"],
+      [83,"pros","care","第61回 午前 39","筋電義手で正しいのはどれか。",["小児には使用しない。","作業用手先具はない。","能動義手に比べ把持力が強い。","前腕義手にはハーネスが必要である。","前腕義手より上腕義手の症例が多い。"],[3],"筋電義手は能動義手に比べ把持力が強い（第54回午前33と同系統の頻出問題）。"],
+      [84,"pros","parts","第61回 午後 35","倍動肘ヒンジ継手が適応となる切断レベルで最も適切なのはどれか。",["上腕切断標準断端","肘離断","前腕極短断端","前腕短断端","前腕長断端"],[3],"断端の屈曲角を2倍にする倍動肘ヒンジ継手は『前腕極短断端』に適応となる。"],
+      [85,"pros","phan","第42回 午後 63","切断後の幻肢で正しいのはどれか。2つ選べ。",["いったん出現した幻肢は消失しない","先天性四肢欠損症でも認められる","四肢末梢部ほど強く現れる","上肢切断よりも下肢切断で強く現れる","術直後義肢装着法には予防効果がある"],[3,5],"幻肢は四肢末梢部ほど強く現れ、術直後義肢装着法に予防効果がある。上肢＞下肢、6〜8歳未満や先天性では生じない。"],
+      [86,"pros","phan","第43回 午前 18","片側前腕切断者が義手を装着せずに日常生活をおくるための自助具として適切でないのはどれか。",["1","2","3","4","5"],[3],"3は両手操作を前提とする『ソックスエイド』。釘付きまな板・吸盤付きたわし・片手爪切り等は片手で使用可能。","Q86"],
+      [87,"pros","phan","第46回 午後 85","小児の切断で正しいのはどれか。",["5歳児の切断では幻肢が生じる","先天性切断では一側下肢切断が最も多い","後天性切断では一側上肢切断が最も多い","上腕切断では後に脊柱側弯を生じやすい","下腿切断では後に外反膝変形を生じやすい"],[4],"小児の上腕切断では後に脊柱側弯を生じやすい。先天性は一側上肢が最多、後天性は一側下肢が最多、下腿切断は内反膝変形。"],
+      [88,"pros","phan","第48回 午後 84","下肢切断について正しいのはどれか。",["大腿標準切断では股内転拘縮を生じやすい","下腿標準切断では外反膝を生じやすい","Syme切断では断端末に創を生じやすい","Chopart関節離断では足内反拘縮を生じやすい","Lisfranc切断では足外反変形を生じやすい"],[4],"Chopart関節離断（およびLisfranc切断）では前脛骨筋・腓骨筋切離により足内反尖足を生じやすい。大腿＝股屈曲・外転・外旋拘縮。"],
+      [89,"pros","phan","第55回 午後 82","切断後の幻肢で正しいのはどれか。2つ選べ。",["幼児の切断では強く現れる。","四肢末梢部ほど明確に感じる。","いったん出現した幻肢は消失しない。","術直後義肢装着法には予防効果がある。","上肢切断よりも下肢切断で強く現れる。"],[2,4],"四肢末梢部ほど明確に感じ、術直後義肢装着法に予防効果がある。8歳頃以降に出現しテレスコーピングを経て消失し得る。"],
+      [90,"pros","phan","第56回 午前 84","切断について正しいのはどれか。",["上腕切断(短断端)では肩内転拘縮を生じやすい。","前腕切断(中断端)では肘伸展拘縮を生じやすい。","Chopart関節離断では足内反変形を生じやすい。","Lisfranc関節離断では足外反変形を生じやすい。","大腿切断(標準切断)では股内転拘縮を生じやすい。"],[3],"Chopart・Lisfranc関節離断ともに足内反変形を生じやすい。前腕中断端＝回内拘縮、大腿標準切断＝股屈曲・外転・外旋拘縮。"]
+    ];
+
+    const ALL_KOKUSHI = K_RAW.map(r => ({
+      id: "Q" + String(r[0]).padStart(2, "0"),
+      num: r[0], mod: r[1], cat: r[2], meta: r[3], question: r[4],
+      choices: r[5], answers: r[6], point: r[7], img: r[8] || null
+    }));
+
+    const IMG_MEMO_MAP = {
+      Q01:"能動前腕義手のパーツ①〜⑤", Q05:"C6B頸髄損傷の手関節背屈時写真", Q06:"肘継手①〜⑤の図",
+      Q07:"手背熱傷の急性期スプリント肢位1〜5", Q09:"前腕義手の各部名称①〜⑤", Q10:"スプリント型紙（長対立等）",
+      Q14:"上腕義手ケーブル・ハウジング調整図", Q16:"頸髄損傷の装具1〜5", Q20:"尺骨神経麻痺（鷲手）の手写真",
+      Q22:"対立副子の型1〜5", Q23:"上腕義手のパーツ名称図", Q24:"上腕義手の適合検査図",
+      Q25:"手継手①〜⑤（屈曲手継手等）", Q26:"正中神経麻痺用スプリント1〜5", Q28:"上腕義手の肘ロック操作指導図",
+      Q29:"手背熱傷のスプリント肢位1〜5", Q31:"上腕短断端義手のパーツ名称図", Q32:"上腕義手の操作・ハウジング図",
+      Q33:"尺骨神経麻痺の手写真＋装具1〜5", Q34:"痙直型CP立位姿勢＋下肢装具1〜5", Q37:"C7B頸髄損傷の装具1〜5",
+      Q39:"虫様筋カフのスプリント図", Q40:"上肢装具5種の図", Q41:"正中神経麻痺（母指球萎縮）写真",
+      Q45:"上腕短断端用肘継手（肘プーリー等）", Q46:"左上腕短断端の能動義手図", Q51:"右前腕横断面の筋電検出模式図",
+      Q59:"上腕切断レベルの計測基準図", Q60:"関節リウマチ（ステージⅣ）手写真", Q71:"スプリント型紙（長対立等）",
+      Q79:"前腕能動義手の各部名称図", Q80:"先天性右上肢欠損の写真", Q86:"片手用自助具1〜5の図"
+    };
+
+    /* =========================================================================
+       4. モジュール構成定義
+       ========================================================================= */
+    const MODULES = {
+      pros: {
+        id: "pros",
+        title: "🦾 切断・義肢マスター",
+        sub: "パーツ・肘継手・適合検査数値・断端管理・幻肢・筋電義手",
+        storageKey: "ot_po_prosthetics_v1",
+        kokushiKey: "ot_kokushi_prosthetics",
+        matchItems: PROS_MATCH,
+        matchCourses: [
+          { id:"c1",  label:"🦾 パーツ名称＆役割（8ペア）", sub:"ソケット・ケーブル・ハウジング・リテーナー・手継手等" },
+          { id:"c2",  label:"🔧 切断レベル×肘継手・ソケット（8ペア）", sub:"倍動肘ヒンジ・肘ブロック・たわみ式・ミュンスター等" },
+          { id:"c3",  label:"📏 上腕義手の適合検査数値（8ペア）", sub:"20kg/10mm・135°・5kg・35〜45°・効率50%・口元50%" },
+          { id:"c4",  label:"🩹 断端管理・幻肢・拘縮・筋電（8ペア）", sub:"弾力包帯・ギプス・幻肢・大腿/Chopart拘縮・筋電義手" },
+          { id:"mix", label:"🔀 ミックス10問", sub:"全32ペアから毎回ランダムに出題" }
+        ],
+        sortCourses: [
+          { id:"A", label:"📏 適合検査「合格⭕ vs 不適合❌」（14問）", sub:"数値基準を瞬時に判定する特訓", items:PROS_SORT_A, weakField:"weakSortA", mode:"2", labels:["⭕ 合格（適合）","❌ 不適合"] },
+          { id:"B", label:"⚙️ 能動義手 vs 筋電義手（12問）", sub:"特徴・力源・把持力・ハーネスの違いを仕分け", items:PROS_SORT_B, weakField:"weakSortB", mode:"2", labels:["🦾 能動義手","⚡ 筋電義手"] },
+          { id:"C", label:"🎯 切断・義肢 国試ひっかけ〇✕（18問）", sub:"包帯・幻肢・拘縮・操作手順の頻出ひっかけ", items:PROS_SORT_C, weakField:"weakSortC", mode:"2", labels:["⭕ 正しい","❌ 誤り"] }
+        ],
+        rules: PROS_RULES,
+        tableTitle: "② 切断レベル別「ソケット・肘継手・拘縮」一覧表",
+        tableHtml: PROS_TABLE_HTML,
+        summaryCats: ["すべて", "パーツ名称＆役割", "切断レベル×継手", "適合検査数値", "断端・幻肢・筋電"],
+        topics: PROS_TOPICS,
+        kokushiCourses: [
+          { id:"all",   main:"🏆 全57問チャレンジ", sub:"切断・義肢の過去問57問をランダム出題", cls:"primary-course" },
+          { id:"fit",   main:"📏 適合検査＆不適合原因", sub:"数値基準・肘90°で開かない原因など" },
+          { id:"parts", main:"🔧 パーツ・肘継手・ソケット", sub:"各部名称・倍動肘ヒンジ・ソケット適応" },
+          { id:"care",  main:"🩹 断端管理・訓練・筋電義手", sub:"弾力包帯・両手動作・筋電義手の特徴" },
+          { id:"phan",  main:"🧠 幻肢・小児・拘縮・自助具", sub:"幻肢・側弯症・大腿/足部拘縮・自助具" }
+        ]
+      },
+      orth: {
+        id: "orth",
+        title: "🧤 装具・スプリントマスター",
+        sub: "3大神経麻痺・頸髄損傷C4〜C8・部品・静的/動的・熱傷・型紙",
+        storageKey: "ot_po_orthotics_v1",
+        kokushiKey: "ot_kokushi_orthotics",
+        matchItems: ORTH_MATCH,
+        matchCourses: [
+          { id:"c1",  label:"🖐️ 末梢神経麻痺＆頸髄損傷×装具（10ペア）", sub:"正中・尺骨・橈骨・C4〜C7・L4/S1の適応装具" },
+          { id:"c2",  label:"🔩 装具パーツ＆静的/動的分類（9ペア）", sub:"Cバー・虫様筋バー・手掌バー・フレクサーヒンジ等" },
+          { id:"c3",  label:"🔥 熱傷安全肢位・型紙・疾患別（9ペア）", sub:"手背熱傷角度・トレース・Functional brace・パンケーキ型" },
+          { id:"mix", label:"🔀 ミックス10問", sub:"全28ペアから毎回ランダムに出題" }
+        ],
+        sortCourses: [
+          { id:"A", label:"🖐️ 3大神経麻痺「正中 / 尺骨 / 橈骨」（15問）", sub:"装具名・変形名・麻痺筋から3択高速仕分け", items:ORTH_SORT_A, weakField:"weakSortA", mode:"3", labels:["正中神経","尺骨神経","橈骨神経"] },
+          { id:"B", label:"⚙️ 静的装具 vs 動的装具（10問）", sub:"固定保持（静的）vs 運動補助（動的）を仕分け", items:ORTH_SORT_B, weakField:"weakSortB", mode:"2", labels:["🧱 静的装具","⚙️ 動的装具"] },
+          { id:"C", label:"🎯 装具・熱傷・型紙 ひっかけ〇✕（16問）", sub:"部品の役割・熱傷角度・型紙トレースの鉄板", items:ORTH_SORT_C, weakField:"weakSortC", mode:"2", labels:["⭕ 正しい","❌ 誤り"] }
+        ],
+        rules: ORTH_RULES,
+        tableTitle: "② 末梢神経・頸髄損傷・疾患別「装具適応」一覧表",
+        tableHtml: ORTH_TABLE_HTML,
+        summaryCats: ["すべて", "神経麻痺＆脊損", "部品＆静的/動的", "熱傷・型紙・疾患"],
+        topics: ORTH_TOPICS,
+        kokushiCourses: [
+          { id:"all",   main:"🏆 全33問チャレンジ", sub:"装具・スプリントの過去問33問をランダム出題", cls:"primary-course" },
+          { id:"nerve", main:"🖐️ 末梢神経麻痺×装具", sub:"正中・尺骨・橈骨神経麻痺の装具選択" },
+          { id:"sci",   main:"♿ 頸髄損傷＆疾患別装具", sub:"C4〜C7・上腕骨幹部骨折・片麻痺・RA・CP" },
+          { id:"part",  main:"🔥 部品・静的/動的・熱傷・型紙", sub:"Cバー・虫様筋バー・熱傷安全肢位・型紙" }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       5. ストレージ・効果音・ユーティリティ
+       ========================================================================= */
+    const RANK_WEIGHT = { S: 3, A: 2, B: 1 };
+    let soundOn = true;
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const tone = (freq, dur, wave, vol, delay = 0) => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = wave; osc.frequency.setValueAtTime(freq, now + delay);
+          gain.gain.setValueAtTime(vol, now + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now + delay); osc.stop(now + delay + dur);
+        };
+        if (type === "tap") tone(540, 0.05, "sine", 0.06);
+        else if (type === "ok") { tone(660, 0.09, "sine", 0.12, 0); tone(990, 0.14, "sine", 0.12, 0.06); }
+        else if (type === "ng") { tone(210, 0.15, "sawtooth", 0.1, 0); tone(160, 0.2, "sawtooth", 0.1, 0.09); }
+        else if (type === "clear") { tone(523, 0.11, "sine", 0.12, 0); tone(659, 0.11, "sine", 0.12, 0.09); tone(784, 0.11, "sine", 0.12, 0.18); tone(1046, 0.34, "sine", 0.14, 0.27); }
+      } catch (e) {}
+    }
+
+    function loadModStorage(modId) {
+      const key = MODULES[modId].storageKey;
+      try {
+        const raw = JSON.parse(localStorage.getItem(key) || "{}");
+        return {
+          records: (raw.records && typeof raw.records === "object") ? raw.records : {},
+          weakMatchIds: Array.isArray(raw.weakMatchIds) ? raw.weakMatchIds : [],
+          weakSortA: Array.isArray(raw.weakSortA) ? raw.weakSortA : [],
+          weakSortB: Array.isArray(raw.weakSortB) ? raw.weakSortB : [],
+          weakSortC: Array.isArray(raw.weakSortC) ? raw.weakSortC : [],
+          sessions: Number(raw.sessions) || 0
+        };
+      } catch (e) { return { records:{}, weakMatchIds:[], weakSortA:[], weakSortB:[], weakSortC:[], sessions:0 }; }
+    }
+
+    function saveModStorage(modId, d) {
+      const key = MODULES[modId].storageKey;
+      try {
+        localStorage.setItem(key, JSON.stringify({
+          records: d.records,
+          weakMatchIds: [...new Set(d.weakMatchIds)],
+          weakSortA: [...new Set(d.weakSortA)],
+          weakSortB: [...new Set(d.weakSortB)],
+          weakSortC: [...new Set(d.weakSortC)],
+          sessions: d.sessions || 0
+        }));
+      } catch (e) {}
+    }
+
+    function saveRecord(modId, recKey, sec, rank) {
+      const st = loadModStorage(modId);
+      st.sessions = (st.sessions || 0) + 1;
+      const prev = st.records[recKey];
+      let isNew = false;
+      if (!prev) { st.records[recKey] = { bestTime: sec, bestRank: rank }; isNew = true; }
+      else {
+        if (sec < prev.bestTime) { prev.bestTime = sec; isNew = true; }
+        if ((RANK_WEIGHT[rank] || 0) > (RANK_WEIGHT[prev.bestRank] || 0)) prev.bestRank = rank;
+      }
+      saveModStorage(modId, st);
+      return isNew;
+    }
+
+    function addWeak(modId, field, id) { const st = loadModStorage(modId); if (!st[field].includes(id)) { st[field].push(id); saveModStorage(modId, st); } }
+    function removeWeak(modId, field, id) { const st = loadModStorage(modId); st[field] = st[field].filter(x => x !== id); saveModStorage(modId, st); }
+
+    function loadKokushiRec(modId) {
+      const key = MODULES[modId].kokushiKey;
+      const valid = new Set(ALL_KOKUSHI.filter(q => q.mod === modId).map(q => q.id));
+      try {
+        const r = JSON.parse(localStorage.getItem(key) || "{}");
+        return {
+          cleared: [...new Set((r.cleared || []).filter(i => valid.has(i)))],
+          weak: [...new Set((r.weak || []).filter(i => valid.has(i)))],
+          sessions: Number(r.sessions) || 0
+        };
+      } catch (e) { return { cleared:[], weak:[], sessions:0 }; }
+    }
+
+    function saveKokushiRec(modId, r) {
+      try {
+        localStorage.setItem(MODULES[modId].kokushiKey, JSON.stringify({
+          cleared: [...new Set(r.cleared)],
+          weak: [...new Set(r.weak)],
+          sessions: r.sessions || 0
+        }));
+      } catch (e) {}
+    }
+
+    function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    function calcRank(m) { return m === 0 ? "S" : (m <= 2 ? "A" : "B"); }
+    function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+
+    /* =========================================================================
+       6. 状態管理・画面遷移
+       ========================================================================= */
+    let currentModId = "pros"; // "pros" | "orth"
+    let activeTab = "match";   // "match" | "sort" | "summary"
+    let selMatch = { pros:"c1", orth:"c1" };
+    let selSort  = { pros:"A",  orth:"A"  };
+    let summaryFilter = "すべて";
+    let lastSession = null;
+
+    let timerInterval = null, startTime = 0, elapsedSec = 0;
+    let matchState = { courseId:"c1", isWeakMode:false, playedList:[], batches:[], batchIndex:0, currentBatch:[], selectedLeft:null, selectedRight:null, matchedInBatch:0, clearedTotal:0, missCount:0, combo:0, maxCombo:0, missedSet:new Set(), hintTimer:null };
+    let sortState  = { courseObj:null, isWeakMode:false, questions:[], index:0, missCount:0, missedList:[], isLocked:false, hintTimer:null };
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top:0, behavior:"instant" });
+    }
+
+    function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+    function startTimer(elId) {
+      stopTimer(); startTime = performance.now(); elapsedSec = 0;
+      document.getElementById(elId).textContent = "0.0";
+      timerInterval = setInterval(() => { elapsedSec = (performance.now() - startTime) / 1000; document.getElementById(elId).textContent = elapsedSec.toFixed(1); }, 100);
+    }
+
+    /* =========================================================================
+       7. 統合ポータル画面描画＆画像配置ガイドモーダル
+       ========================================================================= */
+    function renderPortalScreen() {
+      stopTimer();
+      document.body.classList.remove("in-module", "theme-orth");
+      document.getElementById("headerTitle").textContent = "🦾 義肢装具・切断マスター";
+      document.getElementById("headerSub").textContent = "OT 補装具療法・義肢学・装具学・切断｜過去問全90問";
+
+      const prK = loadKokushiRec("pros"), orK = loadKokushiRec("orth");
+      const prM = loadModStorage("pros"), orM = loadModStorage("orth");
+      const totCleared = prK.cleared.length + orK.cleared.length;
+      const totSessions = prM.sessions + orM.sessions + prK.sessions + orK.sessions;
+      const pct = Math.round((totCleared / ALL_KOKUSHI.length) * 100);
+
+      document.getElementById("pStatCleared").textContent = `${totCleared} / 90問`;
+      document.getElementById("pStatClearedBar").style.width = `${pct}%`;
+      document.getElementById("pStatSessions").textContent = `${totSessions}回`;
+      document.getElementById("pProsBadge").textContent = `過去問 ${prK.cleared.length} / 57問`;
+      document.getElementById("pOrthBadge").textContent = `過去問 ${orK.cleared.length} / 33問`;
+
+      showScreen("portalScreen");
+    }
+
+    function openModule(modId) {
+      playSound("tap");
+      currentModId = modId;
+      activeTab = "match";
+      summaryFilter = "すべて";
+      document.getElementById("summarySearch").value = "";
+      document.body.classList.add("in-module");
+      document.body.classList.toggle("theme-orth", modId === "orth");
+
+      const mod = MODULES[modId];
+      document.getElementById("headerTitle").textContent = mod.title;
+      document.getElementById("headerSub").textContent = mod.sub;
+
+      renderModuleScreen();
+      showScreen("moduleScreen");
+    }
+
+    function buildImgGuideTable() {
+      const tbody = document.getElementById("imgGuideTbody");
+      if (tbody.dataset.done === "1") return;
+      tbody.dataset.done = "1";
+      const imgQs = ALL_KOKUSHI.filter(q => q.img);
+      tbody.innerHTML = imgQs.map(q => `
+        <tr>
+          <td class="cell-head"><code>${q.img}.png</code></td>
+          <td>${q.mod === "pros" ? "🦾 切断・義肢" : "🧤 装具"}</td>
+          <td>問${q.num}（${escapeHtml(q.meta)}）</td>
+          <td>${escapeHtml(IMG_MEMO_MAP[q.img] || "問題図")}</td>
+        </tr>
+      `).join("");
+    }
+
+    /* =========================================================================
+       8. モジュール画面（マッチング・仕分け・まとめ図鑑）描画
+       ========================================================================= */
+    function renderCourseButtons(elId, courses, selId, prefix, onSel) {
+      const st = loadModStorage(currentModId), el = document.getElementById(elId); el.innerHTML = "";
+      courses.forEach(c => {
+        const rec = st.records[`${prefix}_${c.id}`], btn = document.createElement("button"); btn.type = "button";
+        btn.className = "select-btn" + (selId === c.id ? " selected" : "");
+        btn.innerHTML = `<div class="select-btn-left"><span>${escapeHtml(c.label)}</span><span class="sub">${escapeHtml(c.sub)}</span></div>
+          <span class="record-pill ${rec ? "has-record" : ""}">${rec ? `<span class="mini-rank rank-${rec.bestRank}">${rec.bestRank}</span><span>${rec.bestTime.toFixed(1)}秒</span>` : "未挑戦"}</span>`;
+        btn.onclick = () => { playSound("tap"); onSel(c.id); renderModuleScreen(); };
+        el.appendChild(btn);
+      });
+    }
+
+    function renderModuleScreen() {
+      const mod = MODULES[currentModId];
+      const st = loadModStorage(currentModId);
+      KokushiModule.updateEntryBadge();
+
+      ["match","sort","summary"].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById(`tab${cap}Btn`).classList.toggle("active", activeTab === t);
+        document.getElementById(`panel${cap}`).classList.toggle("active", activeTab === t);
+      });
+
+      // マッチング
+      const mSel = selMatch[currentModId];
+      document.getElementById("matchCourseTitle").textContent = `コースを選ぶ（全${mod.matchItems.length}ペア・4ペアずつ出題）`;
+      renderCourseButtons("matchCourseList", mod.matchCourses, mSel, "match", id => { selMatch[currentModId] = id; });
+      const wm = st.weakMatchIds.filter(id => mod.matchItems.some(x => x.id === id));
+      document.getElementById("weakMatchBtn").style.display = wm.length ? "block" : "none";
+      document.getElementById("weakMatchCount").textContent = String(wm.length);
+      const mr = st.records[`match_${mSel}`];
+      document.getElementById("matchBestText").textContent = mr ? `最高記録：ランク ${mr.bestRank} ／ ${mr.bestTime.toFixed(1)}秒` : "まだクリア記録がありません";
+
+      // 仕分け
+      const sSel = selSort[currentModId];
+      const sObj = mod.sortCourses.find(c => c.id === sSel) || mod.sortCourses[0];
+      const totSort = mod.sortCourses.reduce((a, b) => a + b.items.length, 0);
+      document.getElementById("sortCourseTitle").textContent = `コースを選ぶ（3コース・計${totSort}問）`;
+      renderCourseButtons("sortCourseList", mod.sortCourses, sSel, "sort", id => { selSort[currentModId] = id; });
+      const ws = (st[sObj.weakField] || []).filter(id => sObj.items.some(x => x.id === id));
+      document.getElementById("weakSortBtn").style.display = ws.length ? "block" : "none";
+      document.getElementById("weakSortCount").textContent = String(ws.length);
+      const sr = st.records[`sort_${sSel}`];
+      document.getElementById("sortBestText").textContent = sr ? `最高記録：ランク ${sr.bestRank} ／ ${sr.bestTime.toFixed(1)}秒` : "まだクリア記録がありません";
+
+      // まとめ図鑑
+      if (activeTab === "summary") {
+        document.getElementById("summaryRules").innerHTML = mod.rules.map(r => `<div class="rule-card"><div class="rule-title">${escapeHtml(r.t)}</div><div class="rule-body">${r.b}</div></div>`).join("");
+        document.getElementById("summaryTableTitle").textContent = mod.tableTitle;
+        document.getElementById("summaryTableWrap").innerHTML = mod.tableHtml;
+        document.getElementById("summaryCheatTitle").textContent = `③ 全${mod.matchItems.length}項目チートシート（検索・フィルタ）`;
+        renderSummaryFilters();
+        renderCheatList();
+        const wrap = document.getElementById("summaryGroupTopics");
+        wrap.innerHTML = mod.topics.map((t, i) => `<div class="group-card"><div class="group-q">お題${i+1}：${escapeHtml(t.q)}</div><button class="toggle-answer-btn" type="button" data-i="${i}">解答を見る</button><div id="gAns${i}" class="group-ans">${t.a}</div></div>`).join("");
+        wrap.querySelectorAll(".toggle-answer-btn").forEach(b => { b.onclick = () => { playSound("tap"); document.getElementById(`gAns${b.dataset.i}`).classList.toggle("open"); }; });
+      }
+    }
+
+    function renderSummaryFilters() {
+      const mod = MODULES[currentModId], el = document.getElementById("summaryFilters"); el.innerHTML = "";
+      mod.summaryCats.forEach(c => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "filter-chip" + (summaryFilter === c ? " active" : ""); b.textContent = c;
+        b.onclick = () => { playSound("tap"); summaryFilter = c; renderSummaryFilters(); renderCheatList(); };
+        el.appendChild(b);
+      });
+    }
+
+    function renderCheatList() {
+      const mod = MODULES[currentModId];
+      const kw = (document.getElementById("summarySearch").value || "").trim().toLowerCase();
+      const list = mod.matchItems.filter(it => (summaryFilter === "すべて" || it.cat === summaryFilter) && (!kw || `${it.left} ${it.right} ${it.hint}`.toLowerCase().includes(kw)));
+      document.getElementById("summaryCountText").textContent = `${list.length}項目`;
+      document.getElementById("cheatList").innerHTML = list.length
+        ? list.map(it => `<div class="cheat-item"><div class="cheat-head"><span class="cheat-name">${escapeHtml(it.left)}</span><span class="cat-tag">${escapeHtml(it.cat)}</span></div><div>${escapeHtml(it.right)}</div><div style="color:var(--muted); font-size:0.73rem;">💡 ${escapeHtml(it.hint)}</div></div>`).join("")
+        : `<div style="text-align:center; padding:14px; color:var(--muted); font-size:0.8rem;">該当項目なし</div>`;
+    }
+
+    /* =========================================================================
+       9. マッチング ＆ 高速仕分け プレイロジック
+       ========================================================================= */
+    function startMatchGame(isWeak = false) {
+      playSound("tap");
+      const mod = MODULES[currentModId], cId = selMatch[currentModId];
+      lastSession = { tab:"match", courseId:cId, isWeak };
+      let pool = [];
+      if (isWeak) { const st = loadModStorage(currentModId); pool = mod.matchItems.filter(x => st.weakMatchIds.includes(x.id)); if (!pool.length) { renderModuleScreen(); return; } }
+      else if (cId === "mix") pool = shuffle(mod.matchItems).slice(0, 10);
+      else pool = mod.matchItems.filter(x => x.course === cId);
+
+      const shuffled = shuffle(pool), batches = [];
+      for (let i = 0; i < shuffled.length; i += 4) batches.push(shuffled.slice(i, i + 4));
+      if (matchState.hintTimer) clearTimeout(matchState.hintTimer);
+      matchState = { courseId:cId, isWeakMode:isWeak, playedList:pool, batches, batchIndex:0, currentBatch:[], selectedLeft:null, selectedRight:null, matchedInBatch:0, clearedTotal:0, missCount:0, combo:0, maxCombo:0, missedSet:new Set(), hintTimer:null };
+      document.getElementById("matchCombo").textContent = "0";
+      document.getElementById("matchProgressBar").style.width = "0%";
+      document.getElementById("matchHintToast").classList.remove("show");
+      showScreen("matchPlayScreen"); startTimer("matchTimer"); loadMatchBatch(0);
+    }
+
+    function loadMatchBatch(idx) {
+      matchState.batchIndex = idx; matchState.currentBatch = matchState.batches[idx];
+      matchState.matchedInBatch = 0; matchState.selectedLeft = null; matchState.selectedRight = null;
+      document.getElementById("matchRemaining").textContent = String(matchState.playedList.length - matchState.clearedTotal);
+      const lCol = document.getElementById("matchLeftCol"), rCol = document.getElementById("matchRightCol");
+      lCol.innerHTML = ""; rCol.innerHTML = "";
+      shuffle(matchState.currentBatch).forEach(it => { const c = document.createElement("div"); c.className = "match-card"; c.textContent = it.left; c.onclick = () => selectMatchCard("left", c, it); lCol.appendChild(c); });
+      shuffle(matchState.currentBatch).forEach(it => { const c = document.createElement("div"); c.className = "match-card answer-card"; c.textContent = it.right; c.onclick = () => selectMatchCard("right", c, it); rCol.appendChild(c); });
+    }
+
+    function selectMatchCard(side, el, item) {
+      if (el.classList.contains("correct")) return;
+      playSound("tap");
+      if (side === "left") { if (matchState.selectedLeft) matchState.selectedLeft.el.classList.remove("selected"); matchState.selectedLeft = { el, item }; el.classList.add("selected"); }
+      else { if (matchState.selectedRight) matchState.selectedRight.el.classList.remove("selected"); matchState.selectedRight = { el, item }; el.classList.add("selected"); }
+      if (matchState.selectedLeft && matchState.selectedRight) {
+        const l = matchState.selectedLeft, r = matchState.selectedRight;
+        matchState.selectedLeft = null; matchState.selectedRight = null;
+        if (l.item.id === r.item.id) {
+          playSound("ok"); l.el.classList.remove("selected"); r.el.classList.remove("selected"); l.el.classList.add("correct"); r.el.classList.add("correct");
+          matchState.combo++; if (matchState.combo > matchState.maxCombo) matchState.maxCombo = matchState.combo;
+          document.getElementById("matchCombo").textContent = String(matchState.combo);
+          if (matchState.isWeakMode && !matchState.missedSet.has(l.item.id)) removeWeak(currentModId, "weakMatchIds", l.item.id);
+          matchState.matchedInBatch++; matchState.clearedTotal++;
+          document.getElementById("matchRemaining").textContent = String(matchState.playedList.length - matchState.clearedTotal);
+          document.getElementById("matchProgressBar").style.width = `${Math.round((matchState.clearedTotal / matchState.playedList.length) * 100)}%`;
+          if (matchState.matchedInBatch === matchState.currentBatch.length) {
+            setTimeout(() => { if (matchState.batchIndex + 1 < matchState.batches.length) loadMatchBatch(matchState.batchIndex + 1); else finishMatchGame(); }, 280);
+          }
+        } else {
+          playSound("ng"); matchState.missCount++; matchState.combo = 0; document.getElementById("matchCombo").textContent = "0";
+          matchState.missedSet.add(l.item.id); addWeak(currentModId, "weakMatchIds", l.item.id);
+          l.el.classList.remove("selected"); r.el.classList.remove("selected"); l.el.classList.add("wrong"); r.el.classList.add("wrong");
+          setTimeout(() => { l.el.classList.remove("wrong"); r.el.classList.remove("wrong"); }, 360);
+          showToast("matchHintToast", `💡 ${l.item.left}：${l.item.hint}`, matchState, false);
+        }
+      }
+    }
+
+    function finishMatchGame() {
+      stopTimer(); elapsedSec = (performance.now() - startTime) / 1000; playSound("clear");
+      const rank = calcRank(matchState.missCount);
+      const isNew = !matchState.isWeakMode ? saveRecord(currentModId, `match_${matchState.courseId}`, elapsedSec, rank) : false;
+      const missed = matchState.playedList.filter(it => matchState.missedSet.has(it.id));
+      renderCommonResult({
+        rank, timeSec:elapsedSec, misses:matchState.missCount, isNewRecord:isNew, thirdLabel:"最大連続", thirdValue:`${matchState.maxCombo}回`,
+        reviewTitle: missed.length ? "今回ミスした項目（弱点登録済み）" : "今回の結果",
+        reviewHtml: missed.length ? missed.map(it => `<div class="review-item"><div class="review-name">${escapeHtml(it.left)}</div><div><strong>正解：</strong>${escapeHtml(it.right)}</div><div style="color:var(--muted);">💡 ${escapeHtml(it.hint)}</div></div>`).join("") : `<div class="perfect-box">🎉 ミスなしパーフェクト！</div>`
+      });
+    }
+
+    function startSortGame(isWeak = false) {
+      playSound("tap");
+      const mod = MODULES[currentModId], cId = selSort[currentModId];
+      const cObj = mod.sortCourses.find(c => c.id === cId) || mod.sortCourses[0];
+      lastSession = { tab:"sort", courseId:cId, isWeak };
+      let pool = [...cObj.items];
+      if (isWeak) { const st = loadModStorage(currentModId); pool = cObj.items.filter(q => (st[cObj.weakField] || []).includes(q.id)); if (!pool.length) { renderModuleScreen(); return; } }
+      if (sortState.hintTimer) clearTimeout(sortState.hintTimer);
+      sortState = { courseObj:cObj, isWeakMode:isWeak, questions:shuffle(pool), index:0, missCount:0, missedList:[], isLocked:false, hintTimer:null };
+      document.getElementById("sortMiss").textContent = "0";
+      document.getElementById("sortHintToast").classList.remove("show", "ok-toast");
+
+      const wrap = document.getElementById("sortChoiceWrap");
+      document.getElementById("sortKeyGuide").style.display = cObj.mode === "3" ? "none" : "block";
+      if (cObj.mode === "3") {
+        wrap.className = "choice-row-3";
+        wrap.innerHTML = `
+          <button class="choice-btn btn-c1" type="button" data-ans="1"><span class="choice-main">${cObj.labels[0]}</span><span class="choice-sub">猿手・対立</span></button>
+          <button class="choice-btn btn-c2" type="button" data-ans="2"><span class="choice-main">${cObj.labels[1]}</span><span class="choice-sub">鷲手・MP屈曲</span></button>
+          <button class="choice-btn btn-c3" type="button" data-ans="3"><span class="choice-main">${cObj.labels[2]}</span><span class="choice-sub">下垂手・伸展</span></button>`;
+      } else {
+        wrap.className = "choice-row-2";
+        wrap.innerHTML = `
+          <button class="choice-btn btn-left"  type="button" data-ans="left"><span class="choice-main">${cObj.labels[0]}</span><span class="choice-sub">← キー</span></button>
+          <button class="choice-btn btn-right" type="button" data-ans="right"><span class="choice-main">${cObj.labels[1]}</span><span class="choice-sub">→ キー</span></button>`;
+      }
+      wrap.querySelectorAll("button").forEach(b => { b.onclick = () => handleSortAnswer(b.dataset.ans); });
+      showScreen("sortPlayScreen"); renderSortQ(); startTimer("sortTimer");
+    }
+
+    function renderSortQ() {
+      const q = sortState.questions[sortState.index];
+      document.getElementById("sortProgress").textContent = `${sortState.index + 1} / ${sortState.questions.length}`;
+      document.getElementById("sortProgressBar").style.width = `${Math.round((sortState.index / sortState.questions.length) * 100)}%`;
+      document.getElementById("sortCatPill").textContent = q.cat;
+      document.getElementById("sortPromptText").textContent = q.text;
+      document.getElementById("sortPromptCard").classList.remove("flash-ok", "flash-ng");
+    }
+
+    function handleSortAnswer(val) {
+      if (sortState.isLocked) return;
+      sortState.isLocked = true;
+      const q = sortState.questions[sortState.index], card = document.getElementById("sortPromptCard");
+      if (val === q.ans) {
+        playSound("ok"); card.classList.add("flash-ok");
+        if (sortState.isWeakMode) removeWeak(currentModId, sortState.courseObj.weakField, q.id);
+        showToast("sortHintToast", `⭕ 正解！ ${q.hint}`, sortState, true);
+        setTimeout(advanceSortQ, 380);
+      } else {
+        playSound("ng"); card.classList.add("flash-ng");
+        sortState.missCount++; document.getElementById("sortMiss").textContent = String(sortState.missCount);
+        sortState.missedList.push(q); addWeak(currentModId, sortState.courseObj.weakField, q.id);
+        showToast("sortHintToast", `❌ 不正解… ${q.hint}`, sortState, false);
+        setTimeout(advanceSortQ, 700);
+      }
+    }
+
+    function advanceSortQ() {
+      sortState.index++;
+      if (sortState.index >= sortState.questions.length) {
+        document.getElementById("sortProgressBar").style.width = "100%";
+        stopTimer(); elapsedSec = (performance.now() - startTime) / 1000; playSound("clear");
+        const rank = calcRank(sortState.missCount);
+        const isNew = !sortState.isWeakMode ? saveRecord(currentModId, `sort_${sortState.courseObj.id}`, elapsedSec, rank) : false;
+        const rate = Math.round(((sortState.questions.length - sortState.missedList.length) / sortState.questions.length) * 100);
+        renderCommonResult({
+          rank, timeSec:elapsedSec, misses:sortState.missCount, isNewRecord:isNew, thirdLabel:"正答率", thirdValue:`${rate}%`,
+          reviewTitle: sortState.missedList.length ? "今回ミスした項目（弱点登録済み）" : "今回の結果",
+          reviewHtml: sortState.missedList.length ? sortState.missedList.map(q => `<div class="review-item"><div class="review-name">${escapeHtml(q.text)}</div><div style="color:var(--muted);">💡 ${escapeHtml(q.hint)}</div></div>`).join("") : `<div class="perfect-box">🎉 ミスなしパーフェクト！</div>`
+        });
+      } else { renderSortQ(); sortState.isLocked = false; }
+    }
+
+    function showToast(id, text, st, isOk) {
+      const el = document.getElementById(id); el.textContent = text;
+      el.className = `hint-toast show${isOk ? " ok-toast" : ""}`;
+      if (st.hintTimer) clearTimeout(st.hintTimer);
+      st.hintTimer = setTimeout(() => el.classList.remove("show"), 3400);
+    }
+
+    function renderCommonResult({ rank, timeSec, misses, isNewRecord, thirdLabel, thirdValue, reviewTitle, reviewHtml }) {
+      document.getElementById("newRecordBadge").style.display = isNewRecord ? "inline-block" : "none";
+      const rEl = document.getElementById("rankBadge"); rEl.textContent = rank; rEl.className = `rank-badge ${rank}`;
+      document.getElementById("resultSub").textContent = rank === "S" ? "パーフェクト！知識が完璧に定着しています！" : (rank === "A" ? "素晴らしい！あと少しでSランク！" : "解説を見直してリベンジしよう！");
+      document.getElementById("finalTime").textContent = `${timeSec.toFixed(1)}秒`;
+      document.getElementById("finalMiss").textContent = `${misses}回`;
+      document.getElementById("finalThirdLabel").textContent = thirdLabel;
+      document.getElementById("finalThirdValue").textContent = thirdValue;
+      document.getElementById("reviewSectionTitle").textContent = reviewTitle;
+      document.getElementById("reviewList").innerHTML = reviewHtml;
+      showScreen("resultScreen");
+    }
+
+    /* =========================================================================
+       10. 国家試験 過去問モジュール（全90問・33問の画像差し込み＋拡大対応）
+       ========================================================================= */
+    const KokushiModule = (() => {
+      let qs = [], idx = 0, sel = new Set(), answered = false, okCnt = 0, missed = [];
+
+      function getModQs() { return ALL_KOKUSHI.filter(q => q.mod === currentModId); }
+      function showView(id) { document.querySelectorAll(".kokushi-view").forEach(v => v.classList.remove("active")); document.getElementById(id).classList.add("active"); document.getElementById("kokushiOverlay").scrollTop = 0; }
+
+      function updateEntryBadge() {
+        const modQs = getModQs(), r = loadKokushiRec(currentModId);
+        const pct = Math.round((r.cleared.length / modQs.length) * 100);
+        document.getElementById("kokushiEntryTitle").textContent = `🎓 国家試験 過去問モード（全${modQs.length}問）に挑戦`;
+        document.getElementById("kokushiEntryBadge").textContent = `クリア済 ${r.cleared.length} / ${modQs.length}問`;
+        document.getElementById("kokushiEntryMiniBar").style.width = `${pct}%`;
+      }
+
+      function openStart() {
+        stopTimer(); playSound("tap");
+        const mod = MODULES[currentModId], modQs = getModQs(), r = loadKokushiRec(currentModId);
+        const pct = Math.round((r.cleared.length / modQs.length) * 100);
+        document.getElementById("kHeroTitle").textContent = `🎓 国家試験 過去問（${mod.title}・全${modQs.length}問）`;
+        document.getElementById("kokushiStartProgressText").textContent = `クリア済 ${r.cleared.length} / ${modQs.length}問`;
+        document.getElementById("kokushiStartProgressPct").textContent = `${pct}%`;
+        document.getElementById("kokushiStartProgressBar").style.width = `${pct}%`;
+
+        const wrap = document.getElementById("kCourseButtonsWrap");
+        wrap.innerHTML = "";
+        mod.kokushiCourses.forEach(c => {
+          const cnt = c.id === "all" ? modQs.length : modQs.filter(q => q.cat === c.id).length;
+          const btn = document.createElement("button"); btn.type = "button";
+          btn.className = `kokushi-course-btn ${c.cls || ""}`;
+          btn.innerHTML = `<div><span class="kokushi-course-main">${escapeHtml(c.main)}（${cnt}問）</span><span class="kokushi-course-sub">${escapeHtml(c.sub)}</span></div><span>▶</span>`;
+          btn.onclick = () => startSession(c.id);
+          wrap.appendChild(btn);
+        });
+
+        const wBtn = document.createElement("button"); wBtn.type = "button";
+        wBtn.className = "kokushi-course-btn weak-course";
+        wBtn.disabled = r.weak.length === 0;
+        wBtn.innerHTML = `<div><span class="kokushi-course-main">🔥 弱点だけ復習（${r.weak.length}問）</span><span class="kokushi-course-sub">正解すると自動で弱点から解除</span></div><span>▶</span>`;
+        wBtn.onclick = () => startSession("weak");
+        wrap.appendChild(wBtn);
+
+        document.getElementById("kokushiOverlay").classList.add("open");
+        showView("kokushiStartView");
+      }
+
+      function closeOverlay() { playSound("tap"); document.getElementById("kokushiOverlay").classList.remove("open"); renderModuleScreen(); }
+
+      function startSession(course) {
+        playSound("tap");
+        const modQs = getModQs(), r = loadKokushiRec(currentModId);
+        if (course === "weak") qs = shuffle(modQs.filter(q => r.weak.includes(q.id)));
+        else if (course === "sessionMissed") qs = shuffle([...missed]);
+        else if (course === "all") qs = shuffle(modQs);
+        else qs = shuffle(modQs.filter(q => q.cat === course));
+        if (!qs.length) { openStart(); return; }
+        idx = 0; okCnt = 0; missed = [];
+        showView("kokushiPlayView"); renderQ();
+      }
+
+      /* 画像自動読み込み（.png -> .jpg -> .webp -> 親切なプレースホルダー） */
+      function renderImgSlot(imgId) {
+        const slot = document.getElementById("kImgSlot");
+        if (!imgId) { slot.style.display = "none"; slot.innerHTML = ""; return; }
+        slot.style.display = "flex";
+        slot.innerHTML = `
+          <img id="kSlotImg" class="img-slot-img" alt="${imgId} の図・写真">
+          <div id="kZoomHint" class="img-zoom-hint">🔍 画像をタップすると全画面で拡大できます</div>
+          <div id="kSlotPlaceholder" class="img-placeholder">
+            🖼️ 図・写真（準備中：${escapeHtml(IMG_MEMO_MAP[imgId] || "問題図")}）<br>
+            リポジトリ内の <code>images/${imgId}.png</code>（または <code>.jpg</code> / <code>.webp</code>）を配置すると自動で表示されます
+          </div>
+        `;
+        const imgEl = document.getElementById("kSlotImg");
+        const hintEl = document.getElementById("kZoomHint");
+        const phEl = document.getElementById("kSlotPlaceholder");
+        const exts = ["png", "jpg", "webp"];
+        let tryIdx = 0;
+
+        imgEl.onload = () => {
+          imgEl.style.display = "block";
+          hintEl.style.display = "block";
+          phEl.style.display = "none";
+        };
+        imgEl.onerror = () => {
+          tryIdx++;
+          if (tryIdx < exts.length) {
+            imgEl.src = `./images/${imgId}.${exts[tryIdx]}`;
+          } else {
+            imgEl.style.display = "none";
+            hintEl.style.display = "none";
+            phEl.style.display = "block";
+          }
+        };
+        imgEl.onclick = () => {
+          playSound("tap");
+          document.getElementById("lightboxImg").src = imgEl.src;
+          document.getElementById("lightboxModal").classList.add("open");
+        };
+        imgEl.src = `./images/${imgId}.${exts[0]}`;
+      }
+
+      function renderQ() {
+        const q = qs[idx], req = q.answers.length;
+        sel = new Set(); answered = false;
+        document.getElementById("kMetaBadge").textContent = `問${q.num}（${q.meta}）`;
+        const tb = document.getElementById("kTypeBadge");
+        tb.className = `kokushi-type-badge ${req > 1 ? "multi" : "single"}`;
+        tb.textContent = req > 1 ? `${req}つ選べ` : "1つ選べ";
+        document.getElementById("kImgBadge").style.display = q.img ? "inline-block" : "none";
+        document.getElementById("kPlayProgress").textContent = `${idx + 1} / ${qs.length}`;
+        document.getElementById("kQuestionText").textContent = q.question;
+        renderImgSlot(q.img);
+
+        document.getElementById("kExplainCard").className = "kokushi-explain-card";
+        const sb = document.getElementById("kSubmitBtn"); sb.style.display = "block"; sb.disabled = true;
+        sb.textContent = req > 1 ? `${req}つ選んで解答を決定` : "解答を決定";
+        renderChoices();
+      }
+
+      function renderChoices() {
+        const q = qs[idx], list = document.getElementById("kChoicesList"); list.innerHTML = "";
+        const validSet = new Set(q.answers);
+        q.choices.forEach((txt, i) => {
+          const n = i + 1, btn = document.createElement("button"); btn.type = "button"; btn.className = "kokushi-choice-btn";
+          if (!answered) { if (sel.has(n)) btn.classList.add("selected"); }
+          else {
+            btn.disabled = true;
+            if (validSet.has(n)) btn.classList.add("is-correct");
+            else if (sel.has(n)) btn.classList.add("is-wrong");
+          }
+          btn.innerHTML = `<span class="kokushi-choice-num">${n}</span><span>${escapeHtml(txt)}</span>`;
+          btn.onclick = () => {
+            if (answered) return;
+            playSound("tap");
+            const req = q.answers.length;
+            if (req === 1) { sel.clear(); sel.add(n); }
+            else { if (sel.has(n)) sel.delete(n); else if (sel.size < req) sel.add(n); }
+            document.getElementById("kSubmitBtn").disabled = sel.size !== req;
+            renderChoices();
+          };
+          list.appendChild(btn);
+        });
+      }
+
+      function judge() {
+        if (answered) return;
+        answered = true;
+        const q = qs[idx];
+        const sortedSel = [...sel].sort((a,b) => a - b), sortedAns = [...q.answers].sort((a,b) => a - b);
+        const isOk = sortedSel.length === sortedAns.length && sortedSel.every((v,i) => v === sortedAns[i]);
+
+        const r = loadKokushiRec(currentModId);
+        if (isOk) { playSound("ok"); okCnt++; if (!r.cleared.includes(q.id)) r.cleared.push(q.id); r.weak = r.weak.filter(i => i !== q.id); }
+        else { playSound("ng"); missed.push(q); if (!r.weak.includes(q.id)) r.weak.push(q.id); }
+        saveKokushiRec(currentModId, r); updateEntryBadge();
+        document.getElementById("kSubmitBtn").style.display = "none";
+        renderChoices();
+
+        const ec = document.getElementById("kExplainCard"); ec.className = `kokushi-explain-card open ${isOk ? "ok" : "ng"}`;
+        const jt = document.getElementById("kJudgeTitle"); jt.className = `kokushi-judge-title ${isOk ? "ok" : "ng"}`;
+        jt.innerHTML = `<span>${isOk ? "⭕ 正解！" : "❌ 不正解…"}</span><span style="font-size:0.82rem;">正解：${q.answers.join("・")}</span>`;
+        document.getElementById("kPointBox").innerHTML = `<strong>💡 要点解説：</strong>${escapeHtml(q.point)}`;
+        document.getElementById("kNextBtn").textContent = (idx + 1 < qs.length) ? "次の問題へ ▶" : "結果を見る ▶";
+      }
+
+      function next() {
+        playSound("tap"); idx++;
+        if (idx < qs.length) { renderQ(); document.getElementById("kokushiOverlay").scrollTop = 0; }
+        else {
+          playSound("clear");
+          const r = loadKokushiRec(currentModId);
+          r.sessions = (r.sessions || 0) + 1;
+          saveKokushiRec(currentModId, r);
+          const modQs = getModQs();
+          const rate = Math.round((okCnt / qs.length) * 100), rank = rate === 100 ? "S" : (rate >= 80 ? "A" : "B");
+          const rb = document.getElementById("kRankBadge"); rb.textContent = rank; rb.className = `rank-badge ${rank}`;
+          document.getElementById("kResultSub").textContent = rank === "S" ? "全問正解パーフェクト！" : (rank === "A" ? "素晴らしい高得点！" : "解説を見直して弱点復習しよう！");
+          document.getElementById("kFinalScore").textContent = `${okCnt} / ${qs.length}問`;
+          document.getElementById("kFinalRate").textContent = `${rate}%`;
+          document.getElementById("kFinalCleared").textContent = `${r.cleared.length} / ${modQs.length}問`;
+          document.getElementById("kMissTitle").textContent = missed.length ? `今回間違えた問題（${missed.length}問）` : "今回の結果";
+          document.getElementById("kMissList").innerHTML = missed.length
+            ? missed.map(q => `<div class="review-item"><div style="font-size:0.72rem; font-weight:800; color:#b45309;">問${q.num}（${escapeHtml(q.meta)}）</div><div style="font-weight:800;">${escapeHtml(q.question)}</div><div style="color:var(--muted);">💡 ${escapeHtml(q.point)}</div></div>`).join("")
+            : `<div class="perfect-box">🎉 全問正解パーフェクト！</div>`;
+          const wb = document.getElementById("kResultWeakBtn");
+          wb.style.display = missed.length ? "block" : "none";
+          document.getElementById("kResultWeakCount").textContent = String(missed.length);
+          showView("kokushiResultView");
+        }
+      }
+
+      function init() {
+        document.getElementById("kokushiEntryBtn").onclick = openStart;
+        document.getElementById("kokushiCloseBtn").onclick = closeOverlay;
+        document.getElementById("kResultBackBtn").onclick = closeOverlay;
+        document.getElementById("kSubmitBtn").onclick = judge;
+        document.getElementById("kNextBtn").onclick = next;
+        document.getElementById("kQuitBtn").onclick = openStart;
+        document.getElementById("kResultWeakBtn").onclick = () => startSession("sessionMissed");
+        document.getElementById("kToTopBtn").onclick = openStart;
+      }
+      return { init, updateEntryBadge };
+    })();
+
+    /* =========================================================================
+       11. イベントリスナー登録・初期化
+       ========================================================================= */
+    document.getElementById("soundToggle").onclick = (e) => { soundOn = !soundOn; e.target.textContent = soundOn ? "🔊 音 ON" : "🔇 音 OFF"; if (soundOn) playSound("tap"); };
+
+    document.getElementById("enterProsBtn").onclick = () => openModule("pros");
+    document.getElementById("enterOrthBtn").onclick = () => openModule("orth");
+    document.getElementById("backToPortalBtn").onclick = () => { playSound("tap"); renderPortalScreen(); };
+
+    document.getElementById("openImgGuideBtn").onclick = () => { playSound("tap"); buildImgGuideTable(); document.getElementById("imgGuideModal").classList.add("open"); };
+    const closeGuide = () => { playSound("tap"); document.getElementById("imgGuideModal").classList.remove("open"); };
+    document.getElementById("closeImgGuideBtn").onclick = closeGuide;
+    document.getElementById("closeImgGuideBtn2").onclick = closeGuide;
+    document.getElementById("imgGuideModal").onclick = (e) => { if (e.target.id === "imgGuideModal") closeGuide(); };
+    document.getElementById("lightboxModal").onclick = () => { playSound("tap"); document.getElementById("lightboxModal").classList.remove("open"); };
+
+    document.getElementById("tabMatchBtn").onclick   = () => { playSound("tap"); activeTab = "match";   renderModuleScreen(); };
+    document.getElementById("tabSortBtn").onclick    = () => { playSound("tap"); activeTab = "sort";    renderModuleScreen(); };
+    document.getElementById("tabSummaryBtn").onclick = () => { playSound("tap"); activeTab = "summary"; renderModuleScreen(); };
+
+    document.getElementById("startMatchBtn").onclick = () => startMatchGame(false);
+    document.getElementById("weakMatchBtn").onclick  = () => startMatchGame(true);
+    document.getElementById("startSortBtn").onclick  = () => startSortGame(false);
+    document.getElementById("weakSortBtn").onclick   = () => startSortGame(true);
+
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("sortPlayScreen").classList.contains("active")) return;
+      if (document.getElementById("kokushiOverlay").classList.contains("open")) return;
+      if (sortState.courseObj && sortState.courseObj.mode === "2") {
+        if (e.key === "ArrowLeft") { e.preventDefault(); handleSortAnswer("left"); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); handleSortAnswer("right"); }
+      }
+    });
+
+    document.getElementById("summarySearch").addEventListener("input", renderCheatList);
+
+    const backModHome = () => { stopTimer(); playSound("tap"); renderModuleScreen(); showScreen("moduleScreen"); };
+    document.getElementById("quitMatchBtn").onclick = backModHome;
+    document.getElementById("quitSortBtn").onclick  = backModHome;
+    document.getElementById("backHomeBtn").onclick  = backModHome;
+
+    document.getElementById("retryBtn").onclick = () => {
+      if (!lastSession) { backModHome(); return; }
+      if (lastSession.tab === "match") { selMatch[currentModId] = lastSession.courseId; startMatchGame(lastSession.isWeak); }
+      else { selSort[currentModId] = lastSession.courseId; startSortGame(lastSession.isWeak); }
+    };
+
+    KokushiModule.init();
+    renderPortalScreen();
+  </script>
+</body>
+</html>
